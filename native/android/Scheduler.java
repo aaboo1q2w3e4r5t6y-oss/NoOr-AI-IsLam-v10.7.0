@@ -44,7 +44,8 @@ final class Scheduler {
         }
     }
 
-    static void scheduleAdhan(Context c, String json) {
+    static void scheduleAdhan(Context c, String json) { try { scheduleAdhan0(c, json); } catch (Throwable e) { android.util.Log.w("noor", "scheduleAdhan", e); } }
+    private static void scheduleAdhan0(Context c, String json) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         cancelAdhan(c);
@@ -52,7 +53,8 @@ final class Scheduler {
         try {
             JSONArray arr = new JSONArray(json == null ? "[]" : json);
             long now = System.currentTimeMillis();
-            for (int i = 0; i < arr.length() && i < 900; i++) {
+            for (int i = 0; i < arr.length() && i < 150; i++) {   // كل موعد = تنبيهان، وحد أندرويد 500 تنبيه
+              try {
                 JSONObject o = arr.getJSONObject(i);
                 long at = o.getLong("at");
                 if (at <= now) continue;
@@ -62,12 +64,14 @@ final class Scheduler {
                 long pre = at - preMinutes(c) * 60000L;
                 if (pre > now) setExact(am, pre, pi(c, PRE_BASE + i, "pre", "", name));
                 n = i + 1;
+              } catch (Exception skip) { n = i + 1; }
             }
         } catch (Exception ignored) {}
         sp.edit().putString("adhan_json", json == null ? "[]" : json).putInt("adhan_n", n).apply();
     }
 
-    static void cancelAdhan(Context c) {
+    static void cancelAdhan(Context c) { try { cancelAdhan0(c); } catch (Throwable e) { android.util.Log.w("noor", "cancelAdhan", e); } }
+    private static void cancelAdhan0(Context c) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         int n = sp.getInt("adhan_n", 0);
@@ -78,7 +82,8 @@ final class Scheduler {
         sp.edit().putInt("adhan_n", 0).apply();
     }
 
-    static void scheduleSalawat(Context c) {
+    static void scheduleSalawat(Context c) { try { scheduleSalawat0(c); } catch (Throwable e) { android.util.Log.w("noor", "scheduleSalawat", e); } }
+    private static void scheduleSalawat0(Context c) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         int mins = sp.getInt("sal_min", 0);
@@ -91,24 +96,28 @@ final class Scheduler {
         else am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, showApp(c)), p);
     }
 
-    static void setSalawatMinutes(Context c, int mins) {
+    static void setSalawatMinutes(Context c, int mins) { try { setSalawatMinutes0(c, mins); } catch (Throwable e) { android.util.Log.w("noor", "setSalawatMinutes", e); } }
+    private static void setSalawatMinutes0(Context c, int mins) {
         c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("sal_min", Math.max(0, mins)).apply();
         scheduleSalawat(c);
     }
 
-    static void testAdhan(Context c, String voice) {
+    static void testAdhan(Context c, String voice) { try { testAdhan0(c, voice); } catch (Throwable e) { android.util.Log.w("noor", "testAdhan", e); } }
+    private static void testAdhan0(Context c, String voice) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         long at = System.currentTimeMillis() + 10000;
         am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, showApp(c)), pi(c, TEST_CODE, "adhan", voice, "تجربة الأذان"));
     }
 
-    static void testSalawat(Context c) {
+    static void testSalawat(Context c) { try { testSalawat0(c); } catch (Throwable e) { android.util.Log.w("noor", "testSalawat", e); } }
+    private static void testSalawat0(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         long at = System.currentTimeMillis() + 3000;
         am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, showApp(c)), pi(c, TEST_CODE + 1, "test", "salawat_n", "صلِّ على النبي ﷺ"));
     }
 
-    static void rescheduleAll(Context c) {
+    static void rescheduleAll(Context c) { try { rescheduleAll0(c); } catch (Throwable e) { android.util.Log.w("noor", "rescheduleAll", e); } }
+    private static void rescheduleAll0(Context c) {
         SharedPreferences sp = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         scheduleAdhan(c, sp.getString("adhan_json", "[]"));
         scheduleSalawat(c);

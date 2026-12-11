@@ -40,7 +40,7 @@ public class AudioService extends Service {
         String sound = intent == null ? null : intent.getStringExtra("sound");
         String name = intent == null ? "" : intent.getStringExtra("name");
         boolean adhan = "adhan".equals(kind);
-        startFg(kind, adhan, name);
+        try { startFg(kind, adhan, name); } catch (Throwable t) { stopSelf(); return START_NOT_STICKY; }
         stopPlayer();
         int res = sound == null ? 0 : getResources().getIdentifier(sound, "raw", getPackageName());
         java.io.File own = new java.io.File(getFilesDir(), sound + ".mp3");
@@ -49,19 +49,13 @@ public class AudioService extends Service {
         if (res == 0 && !own.exists()) { stopAll(); return START_NOT_STICKY; }
         try {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            try { if (wl != null && wl.isHeld()) wl.release(); } catch (Exception ignored) {}   // لا نترك قفل تشغيل قديم معلّقاً
             wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "noor:audio");
             wl.acquire(6 * 60 * 1000L);
             am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-            // الأذان يتبع مستوى صوت نغمة الرنين، والتذكير والصلاة على النبي يتبعان مستوى صوت الوسائط
-            AudioAttributes attrs = adhan
-                    ? new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-                    : new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
-            focus = new AudioFocusRequest.Builder(adhan ? AudioManager.AUDIOFOCUS_GAIN_TRANSIENT : AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            AudioAttributes attrs = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
+            focus = new AudioFocusRequest.Builder(adhan ? AudioManager.AUDIOFOCUS_GAIN : AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                     .setAudioAttributes(attrs).build();
             am.requestAudioFocus(focus);
             adhanPlaying = adhan;
@@ -153,5 +147,5 @@ public class AudioService extends Service {
         stopSelf();
     }
 
-    @Override public void onDestroy() { stopPlayer(); adhanPlaying = false; try { if (wl != null && wl.isHeld()) wl.release(); } catch (Exception ignored) {} super.onDestroy(); }
+    @Override public void onDestroy() { stopPlayer(); adhanPlaying = false; super.onDestroy(); }
 }

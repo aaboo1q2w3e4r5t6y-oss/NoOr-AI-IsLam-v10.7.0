@@ -101,7 +101,7 @@ public class NoorBridge {
 
         @JavascriptInterface public void updateWidget(String json) { /* لا يوجد ودجت */ }
 
-        @JavascriptInterface public void requestAllPerms() { b.act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE).edit().putBoolean("asked_settings", false).apply(); b.act.runOnUiThread(b::askPermissions); }
+        @JavascriptInterface public void requestAllPerms() { b.act.runOnUiThread(() -> b.askPermissions(true)); }
 
         /* ===== حالة الصلاحيات (لمركز الصلاحيات) ===== */
         @JavascriptInterface public boolean hasNotificationPermission() {
@@ -148,36 +148,135 @@ public class NoorBridge {
             b.openSettings(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(Uri.parse("package:" + b.act.getPackageName())));
         }
         @JavascriptInterface public void testSalawat() { Scheduler.testSalawat(b.ctx); }
-        /** شاشة «التشغيل التلقائي» عند الشركات التي تمنع التطبيقات المغلقة من العمل (شاومي، أوبو، فيفو، هواوي...). */
-        @JavascriptInterface public boolean hasAutoStartScreen() { return b.autoStartIntent() != null; }
-        @JavascriptInterface public void openAutoStart() {
-            Intent i = b.autoStartIntent();
-            if (i != null) b.openSettings(i);
-            else openAppSettings();
-        }
-    }
 
-    Intent autoStartIntent() {
-        String[][] c = {
-            {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
-            {"com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"},
-            {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
-            {"com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"},
-            {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
-            {"com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"},
-            {"com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity"},
-            {"com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"},
-            {"com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"},
-            {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
-            {"com.asus.mobilemanager", "com.asus.mobilemanager.entry.FunctionActivity"},
-            {"com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"}
-        };
-        PackageManager pm = ctx.getPackageManager();
-        for (String[] x : c) {
-            Intent i = new Intent().setComponent(new android.content.ComponentName(x[0], x[1]));
-            try { if (pm.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY) != null) return i; } catch (Exception ignored) {}
+        /* ===== تنزيل سورة كاملة بالكامل من جهة النظام (بدون CORS وبدون تحويل base64) ===== */
+        private final java.util.concurrent.ConcurrentHashMap<Integer, double[]> dls = new java.util.concurrent.ConcurrentHashMap<>();
+        private final java.util.concurrent.atomic.AtomicInteger dlSeq = new java.util.concurrent.atomic.AtomicInteger(0);
+
+        @JavascriptInterface public int startDownload(final String name, final String urlsJson, final boolean optionalFirst, final boolean concat) {
+            try {
+                final org.json.JSONArray arr = new org.json.JSONArray(urlsJson);
+                if (arr.length() == 0) return -1;
+                final int sid = beginSave(name, "audio/mpeg");
+                if (sid <= 0) return -1;
+                final int id = dlSeq.incrementAndGet();
+                final double[] st = new double[]{0, 0};   // [الحالة: 0 جارٍ 1 تم 2 فشل 3 أُلغي, التقدم 0..1]
+                dls.put(id, st);
+                new Thread(() -> {
+                    boolean ok = false;
+                    try {
+                        final int n = arr.length();
+                        OutputStream out;
+                        synchronized (Nat.this) { Object[] sv = saves.get(sid); out = (OutputStream) sv[0]; }
+                        for (int i = 0; i < n; i++) {
+                            if (st[0] == 3) break;
+                            boolean got = false; Exception last = null;
+                            for (int k = 0; k < 3 && !got && st[0] != 3; k++) {
+                                try { fetchTo(arr.getString(i), out, concat && i > 0, concat, st, i, n); got = true; }
+                                catch (Exception e) { last = e; try { Thread.sleep(400L * (k + 1)); } catch (InterruptedException ie) {} }
+                            }
+                            if (!got) { if (i == 0 && optionalFirst) continue; throw last != null ? last : new Exception("fail"); }
+                            st[1] = (i + 1) / (double) n;
+                        }
+                        ok = st[0] != 3;
+                    } catch (Throwable t) { ok = false; }
+                    boolean saved = endSave(sid, ok);
+                    st[0] = st[0] == 3 ? 3 : (ok && saved ? 1 : 2);
+                }, "noor-dl-" + id).start();
+                return id;
+            } catch (Throwable t) { return -1; }
         }
-        return null;
+
+        private void fetchTo(String url, OutputStream out, boolean stripHead, boolean concat, double[] st, int idx, int n) throws Exception {
+            java.net.HttpURLConnection c = null;
+            try {
+                c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setConnectTimeout(15000); c.setReadTimeout(30000); c.setInstanceFollowRedirects(true);
+                c.setRequestProperty("User-Agent", "NoorIslam/10.8.2");
+                if (c.getResponseCode() / 100 != 2) throw new java.io.IOException("http " + c.getResponseCode());
+                long total = c.getContentLengthLong();
+                InputStream in = new java.io.BufferedInputStream(c.getInputStream(), 65536);
+                if (concat) {                                  // مقاطع الآيات: نحذف وسوم ID3 قبل الدمج
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[16384]; int r;
+                    while ((r = in.read(buf)) > 0) { if (st[0] == 3) throw new java.io.IOException("stopped"); bo.write(buf, 0, r); }
+                    byte[] d = bo.toByteArray(); int s = 0, e = d.length;
+                    if (d.length > 10 && d[0] == 'I' && d[1] == 'D' && d[2] == '3') s = 10 + (((d[6] & 127) << 21) | ((d[7] & 127) << 14) | ((d[8] & 127) << 7) | (d[9] & 127));
+                    if (e > 128 && d[e - 128] == 'T' && d[e - 127] == 'A' && d[e - 126] == 'G') e -= 128;
+                    if (s >= e) throw new java.io.IOException("empty");
+                    out.write(d, s, e - s);
+                } else {                                       // ملف سورة كامل: بث مباشر للملف
+                    byte[] buf = new byte[65536]; int r; long got = 0;
+                    while ((r = in.read(buf)) > 0) {
+                        if (st[0] == 3) throw new java.io.IOException("stopped");
+                        out.write(buf, 0, r); got += r;
+                        if (total > 0) st[1] = Math.min(0.99, got / (double) total);
+                    }
+                    if (got == 0) throw new java.io.IOException("empty");
+                }
+            } finally { if (c != null) c.disconnect(); }
+        }
+
+        @JavascriptInterface public String downloadStatus(int id) {
+            double[] st = dls.get(id);
+            if (st == null) return "{\"s\":2,\"p\":0}";
+            if (st[0] != 0) dls.remove(id);
+            return "{\"s\":" + (int) st[0] + ",\"p\":" + st[1] + "}";
+        }
+
+        @JavascriptInterface public void cancelDownload(int id) { double[] st = dls.get(id); if (st != null) st[0] = 3; }
+
+
+        /* ===== حفظ ملف كبير (سورة كاملة) في مجلد التنزيلات على دفعات ===== */
+        private final java.util.HashMap<Integer, Object[]> saves = new java.util.HashMap<>();
+        private int saveSeq = 0;
+
+        @JavascriptInterface public synchronized int beginSave(String name, String mime) {
+            try {
+                String safe = (name == null || name.trim().isEmpty() ? "noor.mp3" : name).replaceAll("[\\\\/:*?\"<>|]", "_");
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Downloads.DISPLAY_NAME, safe);
+                v.put(MediaStore.Downloads.MIME_TYPE, mime == null ? "audio/mpeg" : mime);
+                v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                v.put(MediaStore.Downloads.IS_PENDING, 1);
+                Uri u = b.ctx.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (u == null) return -1;
+                OutputStream out = b.ctx.getContentResolver().openOutputStream(u);
+                if (out == null) return -1;
+                int id = ++saveSeq;
+                saves.put(id, new Object[]{new java.io.BufferedOutputStream(out, 65536), u});
+                return id;
+            } catch (Throwable e) { return -1; }
+        }
+
+        @JavascriptInterface public synchronized boolean appendSave(int id, String base64) {
+            Object[] s = saves.get(id);
+            if (s == null) return false;
+            try {
+                ((OutputStream) s[0]).write(android.util.Base64.decode(base64, android.util.Base64.DEFAULT));
+                return true;
+            } catch (Throwable e) { return false; }
+        }
+
+        @JavascriptInterface public synchronized boolean endSave(int id, boolean ok) {
+            Object[] s = saves.remove(id);
+            if (s == null) return false;
+            boolean done = false;
+            try { ((OutputStream) s[0]).close(); done = ok; } catch (Throwable ignored) {}
+            try {
+                Uri u = (Uri) s[1];
+                if (done) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.IS_PENDING, 0);
+                    b.ctx.getContentResolver().update(u, v, null, null);
+                } else {
+                    b.ctx.getContentResolver().delete(u, null, null);
+                }
+            } catch (Throwable ignored) {}
+            final String msg = done ? "تم حفظ السورة كاملة في التنزيلات" : "تعذّر حفظ السورة";
+            b.act.runOnUiThread(() -> Toast.makeText(b.ctx, msg, Toast.LENGTH_LONG).show());
+            return done;
+        }
     }
 
     void openSettings(Intent i) {
@@ -185,7 +284,7 @@ public class NoorBridge {
             try { act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(Uri.parse("package:" + act.getPackageName()))); } catch (Exception ignored) {} } });
     }
 
-    void askPermissions() {
+    void askPermissions(boolean full) {
         try {
             java.util.ArrayList<String> need = new java.util.ArrayList<>();
             if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(act, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
@@ -193,10 +292,7 @@ public class NoorBridge {
             if (ContextCompat.checkSelfPermission(act, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
                 need.add(Manifest.permission.ACCESS_FINE_LOCATION);
             if (!need.isEmpty()) ActivityCompat.requestPermissions(act, need.toArray(new String[0]), 77);
-            // شاشات الإعدادات (المنبه الدقيق + البطارية) تُفتح تلقائياً أول تشغيل فقط، وبعدها من مركز الصلاحيات
-            android.content.SharedPreferences sp = act.getSharedPreferences(Scheduler.PREFS, Context.MODE_PRIVATE);
-            if (sp.getBoolean("asked_settings", false)) return;
-            sp.edit().putBoolean("asked_settings", true).apply();
+            if (!full) return;   // شاشات الإعدادات لا تُفتح تلقائياً أثناء الإقلاع
             if (Build.VERSION.SDK_INT >= 31) {
                 android.app.AlarmManager am = (android.app.AlarmManager) act.getSystemService(Context.ALARM_SERVICE);
                 if (!am.canScheduleExactAlarms()) {

@@ -1,6 +1,6 @@
 {
   "name": "noor-islam",
-  "version": "10.7.0",
+  "version": "10.8.2",
   "description": "نور الإسلام - المنصة الإيمانية الشاملة",
   "author": {
     "name": "Noor Islam",
@@ -48,8 +48,7 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "artifactName": "Noor-Islam-Setup-${version}.${ext}"
+      "allowToChangeInstallationDirectory": true
     },
     "mac": {
       "icon": "build/icon.png",
@@ -58,16 +57,12 @@
         "dmg",
         "zip"
       ],
-      "identity": "-",
+      "identity": null,
       "extendInfo": {
         "NSMicrophoneUsageDescription": "للبحث الصوتي",
         "NSCameraUsageDescription": "للكاميرا",
-        "NSLocationUsageDescription": "لحساب مواقيت الصلاة والقبلة",
-        "NSLocationWhenInUseUsageDescription": "لحساب مواقيت الصلاة والقبلة"
-      },
-      "hardenedRuntime": false,
-      "gatekeeperAssess": false,
-      "artifactName": "Noor-Islam-${version}-mac-${arch}.${ext}"
+        "NSLocationUsageDescription": "لحساب مواقيت الصلاة والقبلة"
+      }
     },
     "linux": {
       "icon": "build/icon.png",
@@ -76,13 +71,8 @@
         "AppImage",
         "deb"
       ],
-      "maintainer": "Noor Islam <noor@example.com>",
-      "artifactName": "Noor-Islam-${version}-linux-${arch}.${ext}",
-      "executableName": "noor-islam"
+      "maintainer": "Noor Islam <noor@example.com>"
     },
-    "buildVersion": "10.7.0",
-    "portable": {
-      "artifactName": "Noor-Islam-Portable-${version}.${ext}"
-    }
+    "buildVersion": "10.8.2"
   }
 }

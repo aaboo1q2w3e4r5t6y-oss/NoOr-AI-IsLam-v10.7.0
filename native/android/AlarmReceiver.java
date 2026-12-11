@@ -15,6 +15,10 @@ import androidx.core.content.ContextCompat;
 public class AlarmReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent intent) {
+        try { handle(c, intent); } catch (Throwable t) { android.util.Log.w("noor", "alarm", t); }
+    }
+
+    private void handle(Context c, Intent intent) {
         String kind = intent.getStringExtra("kind");
         String name = intent.getStringExtra("name");
         String sound = intent.getStringExtra("sound");

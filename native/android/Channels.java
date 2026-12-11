@@ -8,7 +8,7 @@ import android.os.Build;
 /** قنوات الإشعارات الثلاث: تظهر مفعّلة في إعدادات التطبيق > الإشعارات. */
 final class Channels {
     static final String ADHAN = "noor_adhan";
-    static final String PRE = "noor_pre2";   // قناة جديدة صامتة (القديمة كانت تشغّل صوت الإشعار مع صوت التذكير)
+    static final String PRE = "noor_pre";
     static final String SALAWAT = "noor_salawat";
 
     private Channels() {}
@@ -17,8 +17,7 @@ final class Channels {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         make(nm, ADHAN, "الأذان", "إشعار وقت الأذان وتشغيل صوته", true);
-        try { nm.deleteNotificationChannel("noor_pre"); } catch (Exception ignored) {}
-        make(nm, PRE, "التذكير قبل الأذان", "تنبيه قبل موعد الأذان", true);
+        make(nm, PRE, "التذكير قبل الأذان", "تنبيه قبل موعد الأذان بعشر دقائق", false);
         make(nm, SALAWAT, "الصلاة على النبي ﷺ", "تذكير الصلاة على النبي في فترات منتظمة", true);
     }
 

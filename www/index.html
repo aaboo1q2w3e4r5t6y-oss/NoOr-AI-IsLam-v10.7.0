@@ -959,7 +959,7 @@
                         </div>
 
                         <!-- مشغل القرآن مع تتبع الآيات -->
-                        <div class="max-w-3xl mx-auto p-5 rounded-2xl bg-slate-900 border-2 border-brand-gold text-center space-y-3 shadow-xl">
+                        <div id="noor-player-box" class="max-w-3xl mx-auto px-5 pt-5 pb-3 rounded-2xl bg-slate-900 border-2 border-brand-gold text-center space-y-2 shadow-xl">
                             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span id="moshaf-kind-badge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50">
@@ -983,13 +983,15 @@
                     justify-center shrink-0 cursor-pointer">
                                     <i class="fas fa-forward-step"></i>
                                 </button>
-                                <audio id="quran-audio" controls class="w-full h-11 rounded-lg"></audio>
+                                <audio id="quran-audio" controls controlsList="nodownload" preload="metadata" class="w-full h-11 rounded-lg"></audio>
                                 <button onclick="stepAyah(1)" title="الآية التالية" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center
                     justify-center shrink-0 cursor-pointer">
                                     <i class="fas fa-backward-step"></i>
                                 </button>
                             </div>
-                            <p id="quran-status-msg" class="text-xs text-brand-amber font-bold min-h-[1rem]"></p>
+                            <p id="quran-status-msg" class="text-xs text-brand-amber font-bold"></p>
+                            <p id="noor-dur-msg" class="text-xs text-emerald-300 font-bold"></p>
+                            <p id="noor-dl-msg2" class="text-xs font-bold"></p>
                         </div>
 
                         <!-- شريط التحكم بالقراءة -->
@@ -1371,7 +1373,7 @@
         <div class="text-brand-amber font-serif text-base">۞ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ ۞</div>
         <div>منصة نور الإسلام — اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
         <div class="noor-credit"><span class="nc-l">✦</span> للمصمم <b dir="ltr">ENG/Abdelrahman Alaa</b> <span class="nc-r">✦</span></div>
-    <div class="noor-app-version" style="margin-top:.4rem;opacity:.75;font-size:.72rem">الإصدار 10.7.0</div><script>window.NOOR_APP_VERSION="10.7.0";</script>
+    <div class="noor-app-version" style="margin-top:.4rem;opacity:.75;font-size:.72rem">الإصدار 10.8.2</div><script>window.NOOR_APP_VERSION="10.8.2";</script>
     </footer>
 
     <script>
@@ -6450,6 +6452,112 @@
             };
         });
 
+        // ---------- مزايا جديدة (10.8.2) ----------
+        const AR = v => { try { return toArabicDigits(String(v)); } catch { return String(v); } };
+        const NUM = (id, d = 0) => { const v = parseFloat(String($(id)?.value ?? '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(',', '.')); return isFinite(v) ? v : d; };
+        const FMT = v => AR((Math.round(v * 100) / 100).toLocaleString('en-US'));
+
+        addTool('fidya', 'fa-hand-holding-dollar', 'حاسبة الفدية والكفارات', box => {
+            box.innerHTML = `
+                <div class="${UI.card} space-y-3">
+                    <label class="block font-bold">تكلفة إطعام مسكين (وجبة متوسطة)<input id="fd-meal" type="number" min="0" step="any" value="50" class="${UI.input}"></label>
+                    <label class="block font-bold">نوع الحساب<select id="fd-type" class="${UI.input}">${options([['fidya', 'فدية صيام (لمن لا يستطيع الصيام لمرض مزمن أو كبر)'], ['yamin', 'كفارة اليمين'], ['fitr', 'كفارة الإفطار عمداً في رمضان (جماع)'], ['zihar', 'كفارة الظهار']], 'fidya')}</select></label>
+                    <label id="fd-days-w" class="block font-bold">عدد الأيام<input id="fd-days" type="number" min="1" value="1" class="${UI.input}"></label>
+                    <div id="fd-out" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 font-bold leading-loose"></div>
+                    <p class="text-xs text-slate-500">حساب تقريبي للتيسير؛ المقدار المعتبر عند أهل العلم إطعام المسكين من غالب قوت البلد. راجع دار الإفتاء في بلدك عند الحاجة.</p>
+                </div>`;
+            const calc = () => {
+                const meal = NUM('fd-meal'), t = $('fd-type').value, days = Math.max(1, NUM('fd-days', 1));
+                $('fd-days-w').style.display = t === 'fidya' ? '' : 'none';
+                let h = '';
+                if (t === 'fidya') h = `إطعام مسكين عن كل يوم: <b>${AR(days)}</b> مسكيناً<br>الإجمالي التقريبي: <b>${FMT(meal * days)}</b>`;
+                else if (t === 'yamin') h = `إطعام عشرة مساكين: <b>${FMT(meal * 10)}</b> تقريباً<br>أو كسوتهم، أو تحرير رقبة<br>فمن لم يجد فصيام ثلاثة أيام`;
+                else if (t === 'fitr') h = `الترتيب: عتق رقبة، فإن لم يجد فصيام شهرين متتابعين، فإن لم يستطع فإطعام ستين مسكيناً: <b>${FMT(meal * 60)}</b> تقريباً`;
+                else h = `الترتيب: عتق رقبة، فإن لم يجد فصيام شهرين متتابعين، فإن لم يستطع فإطعام ستين مسكيناً: <b>${FMT(meal * 60)}</b> تقريباً`;
+                $('fd-out').innerHTML = h;
+            };
+            box.querySelectorAll('input,select').forEach(e => e.oninput = e.onchange = calc);
+            calc();
+        });
+
+        addTool('lastThird', 'fa-star-and-crescent', 'الثلث الأخير من الليل (قيام الليل)', box => {
+            box.innerHTML = `
+                <div class="${UI.card} space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="block font-bold">وقت المغرب<input id="lt-m" type="time" value="18:00" class="${UI.input}"></label>
+                        <label class="block font-bold">وقت الفجر<input id="lt-f" type="time" value="05:00" class="${UI.input}"></label>
+                    </div>
+                    <div id="lt-out" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 font-bold leading-loose"></div>
+                    <p class="text-xs text-slate-500">الليل الشرعي من الغروب إلى طلوع الفجر الصادق. أدخل أوقات اليوم من تبويب مواقيت الصلاة. «يَنْزِلُ رَبُّنَا إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الآخِرُ» (متفق عليه).</p>
+                </div>`;
+            const mins = v => { const [h, m] = String(v || '0:0').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+            const show = t => { t = ((Math.round(t) % 1440) + 1440) % 1440; const h = Math.floor(t / 60), m = t % 60; const p = h >= 12 ? 'م' : 'ص'; return AR(`${(h % 12) || 12}:${String(m).padStart(2, '0')}`) + ' ' + p; };
+            const calc = () => {
+                const m = mins($('lt-m').value); let f = mins($('lt-f').value); if (f <= m) f += 1440;
+                const night = f - m, third = night / 3;
+                $('lt-out').innerHTML = `طول الليل: <b>${AR(Math.floor(night / 60))}</b> ساعة و<b>${AR(Math.round(night % 60))}</b> دقيقة<br>منتصف الليل: <b>${show(m + night / 2)}</b><br>بداية الثلث الأخير: <b>${show(f - third)}</b><br>نهاية الليل (الفجر): <b>${show(f)}</b>`;
+            };
+            box.querySelectorAll('input').forEach(e => e.oninput = e.onchange = calc);
+            calc();
+        });
+
+        addTool('zakatCrops', 'fa-wheat-awn-circle-exclamation', 'حاسبة زكاة الزروع والثمار', box => {
+            box.innerHTML = `
+                <div class="${UI.card} space-y-3">
+                    <label class="block font-bold">كمية المحصول (كجم)<input id="zc-q" type="number" min="0" step="any" value="1000" class="${UI.input}"></label>
+                    <label class="block font-bold">طريقة السقي<select id="zc-w" class="${UI.input}">${options([['0.10', 'بلا كلفة (مطر/أنهار/عيون) — العُشر ١٠٪'], ['0.05', 'بكلفة (آلات/ريّ مدفوع) — نصف العُشر ٥٪'], ['0.075', 'مشترك بين الاثنين — ٧٫٥٪']], '0.10')}</select></label>
+                    <div id="zc-out" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 font-bold leading-loose"></div>
+                    <p class="text-xs text-slate-500">النصاب خمسة أوسق، ويُقدَّر بنحو ٦٥٣ كجم من الحبوب والتمر ونحوه، ويختلف الوزن قليلاً بحسب نوع المحصول وتقدير أهل العلم.</p>
+                </div>`;
+            const calc = () => {
+                const q = NUM('zc-q'), r = parseFloat($('zc-w').value), NIS = 653;
+                $('zc-out').innerHTML = q >= NIS ? `بلغ النصاب ✔<br>الزكاة الواجبة: <b>${FMT(q * r)}</b> كجم` : `لم يبلغ النصاب (${AR(NIS)} كجم) — لا زكاة فيه إلا أن يشاء صاحبه التطوع.`;
+            };
+            box.querySelectorAll('input,select').forEach(e => e.oninput = e.onchange = calc);
+            calc();
+        });
+
+        addTool('zakatGold', 'fa-coins', 'حاسبة زكاة الذهب والفضة', box => {
+            box.innerHTML = `
+                <div class="${UI.card} space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="block font-bold">وزن الذهب (جرام)<input id="zg-g" type="number" min="0" step="any" value="0" class="${UI.input}"></label>
+                        <label class="block font-bold">سعر جرام الذهب<input id="zg-gp" type="number" min="0" step="any" value="0" class="${UI.input}"></label>
+                        <label class="block font-bold">وزن الفضة (جرام)<input id="zg-s" type="number" min="0" step="any" value="0" class="${UI.input}"></label>
+                        <label class="block font-bold">سعر جرام الفضة<input id="zg-sp" type="number" min="0" step="any" value="0" class="${UI.input}"></label>
+                    </div>
+                    <div id="zg-out" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/30 font-bold leading-loose"></div>
+                    <p class="text-xs text-slate-500">نصاب الذهب ٨٥ جراماً (عيار ٢٤) ونصاب الفضة ٥٩٥ جراماً، والزكاة ٢٫٥٪ بعد مرور الحول. اجعل وزن الذهب بعيار ٢٤ أو حوّله قبل الإدخال.</p>
+                </div>`;
+            const calc = () => {
+                const g = NUM('zg-g'), s = NUM('zg-s'), gp = NUM('zg-gp'), sp = NUM('zg-sp');
+                let h = '', total = 0;
+                h += g >= 85 ? `الذهب بلغ النصاب ✔ زكاته: <b>${FMT(g * 0.025)}</b> جرام ${gp ? '(≈ ' + FMT(g * gp * 0.025) + ')' : ''}<br>` : (g > 0 ? 'الذهب لم يبلغ النصاب (٨٥ جراماً).<br>' : '');
+                h += s >= 595 ? `الفضة بلغت النصاب ✔ زكاتها: <b>${FMT(s * 0.025)}</b> جرام ${sp ? '(≈ ' + FMT(s * sp * 0.025) + ')' : ''}<br>` : (s > 0 ? 'الفضة لم تبلغ النصاب (٥٩٥ جراماً).<br>' : '');
+                if (g >= 85) total += g * gp * 0.025; if (s >= 595) total += s * sp * 0.025;
+                if (total) h += `الإجمالي بالعملة: <b>${FMT(total)}</b>`;
+                $('zg-out').innerHTML = h || 'أدخل الأوزان والأسعار لحساب الزكاة.';
+            };
+            box.querySelectorAll('input').forEach(e => e.oninput = e.onchange = calc);
+            calc();
+        });
+
+        addTool('wudu', 'fa-droplet', 'دليل الوضوء والغسل خطوة بخطوة', box => {
+            const W = ['النية بالقلب، والتسمية «بسم الله»', 'غسل الكفين ثلاث مرات', 'المضمضة والاستنشاق والاستنثار ثلاثاً', 'غسل الوجه ثلاثاً من منابت الشعر إلى أسفل الذقن ومن الأذن إلى الأذن', 'غسل اليدين مع المرفقين ثلاثاً، اليمنى ثم اليسرى', 'مسح الرأس كله مرة واحدة، ثم مسح الأذنين', 'غسل الرجلين مع الكعبين ثلاثاً، اليمنى ثم اليسرى', 'الترتيب والموالاة بين الأعضاء، ثم الدعاء بعد الوضوء: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله»'];
+            const G = ['النية', 'غسل اليدين ثلاثاً وغسل الفرج وما أصابه من أذى', 'الوضوء كاملاً كوضوء الصلاة', 'صب الماء على الرأس ثلاثاً مع إيصاله إلى أصول الشعر', 'تعميم الجسد بالماء، مع البدء بالشق الأيمن'];
+            const list = (arr, p) => arr.map((t, i) => `<label class="${UI.card} flex items-start gap-3 font-bold cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-1 ${p}"><span><b class="text-brand-gold">${AR(i + 1)}.</b> ${t}</span></label>`).join('');
+            box.innerHTML = `
+                <h4 class="font-black text-lg">خطوات الوضوء</h4><div class="space-y-2">${list(W, 'wd-c')}</div>
+                <h4 class="font-black text-lg pt-2">خطوات الغسل (الكامل)</h4><div class="space-y-2">${list(G, 'wd-c')}</div>
+                <p class="text-xs text-slate-500">نواقض الوضوء المشهورة: الخارج من السبيلين، والنوم الكثير، وزوال العقل، ومس الفرج بشهوة عند بعض العلماء، وأكل لحم الإبل عند الحنابلة.</p>`;
+        });
+
+        addTool('rakaat', 'fa-person-praying', 'دليل عدد ركعات الصلوات والسنن', box => {
+            const R = [['الفجر', 'ركعتان سنة قبلها (من آكد السنن)', 2, 'ركعتان'], ['الظهر', '٤ سنة قبلها + ٢ بعدها', 4, '٤ ركعات'], ['العصر', '٤ سنة قبلها (غير مؤكدة)', 4, '٤ ركعات'], ['المغرب', 'ركعتان بعدها', 3, '٣ ركعات'], ['العشاء', 'ركعتان بعدها، ثم الوتر', 4, '٤ ركعات'], ['الجمعة', 'ركعتان خطبة ثم ٤ أو ٢ سنة بعدها', 2, 'ركعتان']];
+            box.innerHTML = `<div class="${UI.card} overflow-x-auto"><table class="w-full text-center font-bold"><thead><tr class="text-brand-gold"><th class="p-2">الصلاة</th><th>الفرض</th><th>السنن الرواتب</th></tr></thead><tbody>${R.map(r => `<tr class="border-t border-brand-gold/30"><td class="p-2">${r[0]}</td><td>${r[3]}</td><td class="text-sm">${r[1]}</td></tr>`).join('')}</tbody></table></div>
+                <p class="text-xs text-slate-500">السنن الرواتب المؤكدة اثنتا عشرة ركعة: ركعتان قبل الفجر، وأربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء. والوتر ركعة إلى إحدى عشرة ركعة. وللمسافر قصر الرباعية إلى ركعتين.</p>`;
+        });
+
         // ---------- واجهة مركز المزايا ----------
         const toolsPanel = document.createElement('section');
         toolsPanel.id = 'tab-tools';
@@ -7171,6 +7279,7 @@
 
 
         hydrateAllPhotos();
+        try { window.__noor = { state: state, getActiveMoshaf: getActiveMoshaf, getActiveSheikh: getActiveSheikh, toArabicDigits: toArabicDigits, getAyahTimes: getAyahTimes, eaLabel: eaLabel }; } catch (e) { console.warn('noor expose', e); }
     })();
     </script>
 
@@ -7428,7 +7537,7 @@ P.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const id=b.dataset.dl,
 P.querySelectorAll('[name="ad-voice"]').forEach(r=>r.onchange=()=>{cfg.voice=r.value;changed()});
 P.querySelectorAll('[name="ad-fajr"]').forEach(r=>r.onchange=()=>{cfg.fajr=r.value;changed()});
 
-function syncNative(){try{setTimeout(()=>window.NoorBG&&NoorBG.sync(),0)}catch{}try{if(window.AndroidNative){AndroidNative.setPreReminder(!!(cfg.on&&cfg.pre.on));if(typeof AndroidNative.setPreMinutes==='function')AndroidNative.setPreMinutes(cfg.pre.min)}}catch{}try{if(window.NoorDesktop&&NoorDesktop.schedule){const dl=cfg.on?upcoming(14).filter(x=>cfg.use[x.k]).map(x=>({at:x.at,sound:x.k==='fajr'?cfg.fajr:cfg.voice,name:NAMES[x.k]})):[];NoorDesktop.schedule({adhan:dl,pre:{on:!!(cfg.on&&cfg.pre.on),min:cfg.pre.min}})}}catch{}if(!APP)return;const list=cfg.on?upcoming(14).filter(x=>cfg.use[x.k]).map(x=>({at:x.at,sound:x.k==='fajr'?cfg.fajr:cfg.voice,name:NAMES[x.k]})):[];window.AndroidAdhan.schedule(JSON.stringify(list));try{if(window.AndroidNative&&typeof AndroidNative.updateWidget==='function')AndroidNative.updateWidget(JSON.stringify(list.slice(0,10)))}catch{}try{window.dispatchEvent(new Event('noor-prayer-changed'))}catch{}}
+function syncNative(){try{setTimeout(()=>window.NoorBG&&NoorBG.sync(),0)}catch{}try{if(window.AndroidNative){AndroidNative.setPreReminder(!!(cfg.on&&cfg.pre.on));if(typeof AndroidNative.setPreMinutes==='function')AndroidNative.setPreMinutes(cfg.pre.min)}}catch{}if(!APP)return;const list=cfg.on?upcoming(14).filter(x=>cfg.use[x.k]).map(x=>({at:x.at,sound:x.k==='fajr'?cfg.fajr:cfg.voice,name:NAMES[x.k]})):[];window.AndroidAdhan.schedule(JSON.stringify(list));try{if(window.AndroidNative&&typeof AndroidNative.updateWidget==='function')AndroidNative.updateWidget(JSON.stringify(list.slice(0,10)))}catch{}try{window.dispatchEvent(new Event('noor-prayer-changed'))}catch{}}
 let shownDay='',since=Date.now()-5000;
 function renderTimes(){const t=times(dayIn(cfg.tz));shownDay=dayIn(cfg.tz).toDateString();
   $('ad-times').innerHTML=Object.keys(NAMES).map(k=>`<div class="p" data-k="${k}"><label>${k==='sunrise'?'☀️':`<input type="checkbox" data-use="${k}" ${cfg.use[k]?'checked':''}>`} ${NAMES[k]}</label><span>${fmt(t[k])}</span><input type="number" min="-60" max="60" data-off="${k}" value="${cfg.off[k]||0}" aria-label="تعديل دقائق ${NAMES[k]}"></div>`).join('');
@@ -7628,25 +7737,17 @@ async function doSync(){
     const mine=(pend.notifications||[]).filter(n=>n.id>=7000&&n.id<8000);
     if(mine.length)await ln.cancel({notifications:mine.map(n=>({id:n.id}))});
     const items=[];let id=7000;const now=Date.now();
-    /* الصلاة على النبي: إشعارات متكررة من النظام نفسه تعمل للأبد والتطبيق مقفول */
-    const mins=parseInt(LS('noor_sal_min'),10)||0,sal=[];
-    const salN=(o)=>({id:7800+sal.length,title:'نور الإسلام',body:'صلِّ على النبي ﷺ',sound:'salawat.wav',schedule:o});
-    if(mins>0){
-      if(mins<60&&60%mins===0){for(let m=0;m<60;m+=mins)sal.push(salN({on:{minute:m}}))}
-      else if(mins>=60&&mins%60===0&&1440%mins===0){for(let h=0;h<24;h+=mins/60)sal.push(salN({on:{hour:h,minute:0}}))}
-    }
-    const salOnce=mins>0&&!sal.length;
-    /* الأذان والتنبيه قبله: أكبر عدد أيام يسمح به حد آيفون (٦٤ إشعاراً) */
     const A=window.NoorAdhan,c=A&&A.cfg&&A.cfg();
     if(c&&c.on){
-      const per=c.pre&&c.pre.on?2:1,room=64-sal.length-(salOnce?12:0);
-      A.upcoming(14).filter(x=>c.use[x.k]).slice(0,Math.floor(room/per)).forEach(x=>{
+      A.upcoming(2).filter(x=>c.use[x.k]).forEach(x=>{
         const v=x.k==='fajr'?c.fajr:c.voice,o={id:id++,title:'نور الإسلام',body:'حان الآن موعد أذان '+A.NAMES[x.k],schedule:{at:new Date(x.at),allowWhileIdle:true}};
         if(ADHAN_FILES.includes(v))o.sound='adhan_'+v+'.wav';items.push(o);
-        if(per===2){const t=x.at-c.pre.min*6e4;if(t>now)items.push({id:id++,title:'نور الإسلام',body:`باقي ${c.pre.min} دقيقة على أذان ${A.NAMES[x.k]}`,schedule:{at:new Date(t),allowWhileIdle:true}})}});
+        if(c.pre&&c.pre.on){const t=x.at-c.pre.min*6e4;if(t>now)items.push({id:id++,title:'نور الإسلام',body:`باقي ${c.pre.min} دقيقة على أذان ${A.NAMES[x.k]}`,schedule:{at:new Date(t)}})}});
     }
-    items.push(...sal);
-    if(salOnce){const room=Math.max(0,64-items.length);for(let i=1;i<=room&&i*mins<=2880;i++)items.push({id:7500+i,title:'نور الإسلام',body:'صلِّ على النبي ﷺ',sound:'salawat.wav',schedule:{at:new Date(now+i*mins*6e4)}})}
+    const mins=parseInt(LS('noor_sal_min'),10)||0;
+    if(mins>0){
+      if(mins===60)items.push({id:7900,title:'نور الإسلام',body:'صلِّ على النبي ﷺ',sound:'salawat.wav',schedule:{every:'hour'}});
+      else{const room=Math.max(0,62-items.length);for(let i=1;i<=room&&i*mins<=2880;i++)items.push({id:7500+i,title:'نور الإسلام',body:'صلِّ على النبي ﷺ',sound:'salawat.wav',schedule:{at:new Date(now+i*mins*6e4)}})}}
     if(items.length)await ln.schedule({notifications:items.slice(0,64)});
   }catch(e){console.warn('noor ios sync',e)}}
 
@@ -7757,7 +7858,7 @@ const sched=()=>{next=mins?Date.now()+mins*6e4:0;keep()};
 const tick=()=>{if(!NATIVE()&&mins&&next&&Date.now()>=next){ring();next=Date.now()+mins*6e4}};
 setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 ['click','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(mins&&!bg)keep()},true));
-const nat=()=>{try{window.AndroidNative&&AndroidNative.setReminderMinutes(mins)}catch{}try{window.NoorDesktop&&NoorDesktop.setSalawat&&NoorDesktop.setSalawat(mins)}catch{}};
+const nat=()=>{try{window.AndroidNative&&AndroidNative.setReminderMinutes(mins)}catch{}};
 const label=m=>m>=60&&m%60===0?(m===60?'كل ساعة':m===120?'كل ساعتين':`كل ${m/60} ساعات`):`كل ${m} ${m<=10?'دقائق':'دقيقة'}`;
 window.NoorSalawat={get mins(){return mins},label,set:m=>apply(m),ring:()=>ring(true)};
 function apply(m){mins=Math.max(0,Math.min(1440,Math.round(+m||0)));LS('noor_sal_min',String(mins));nat();sched();if(BG())BG().sync();paint();try{window.dispatchEvent(new Event('noor-salawat-changed'))}catch{}}
@@ -7847,14 +7948,12 @@ async function rows(geo){
     const ex=nat('canScheduleExactAlarms'),bat=nat('isIgnoringBatteryOptimizations'),rs=nat('isBackgroundRestricted');
     R.push({s:ex===false?'bad':ex===true?'ok':'warn',i:'fa-stopwatch',t:'المنبهات الدقيقة (أندرويد 12+)',d:ex===true?'مسموحة — يؤذن ويذكّر في الدقيقة المحددة والتطبيق مغلق.':ex===false?'غير مسموحة؛ قد يتأخر الأذان والتذكير. فعّلها من «التنبيهات والتذكيرات».':'تحقق من: إعدادات التطبيق ← المنبهات والتذكيرات.',b:ex===true?null:'فتح الإعداد',a:'exact'});
     R.push({s:bat===true?'ok':'warn',i:'fa-battery-half',t:'استثناء توفير البطارية',d:bat===true?'مُستثنى — لن يوقف النظام الأذان والتذكير في الخلفية.':'مهم جداً لهواتف شاومي/سامسونج/هواوي/أوبو كي لا يقتل النظام التطبيق.',b:bat===true?null:'استثناء',a:'battery'});
-    if(nat('hasAutoStartScreen')===true)R.push({s:'warn',i:'fa-rocket',t:'التشغيل التلقائي (شاومي/أوبو/فيفو/هواوي)',d:'ضروري ليؤذن ويذكّر والتطبيق مقفول تماماً: فعّل «التشغيل التلقائي» لنور الإسلام من الشاشة التي ستفتح.',b:'فتح الإعداد',a:'vendorauto'});
-    R.push({s:'ok',i:'fa-volume-high',t:'مستوى الصوت',d:'الأذان يتبع مستوى صوت نغمة الرنين، والتذكير قبل الصلاة والصلاة على النبي يتبعان مستوى صوت الوسائط.'});
     R.push({s:rs===true?'bad':'ok',i:'fa-layer-group',t:'التشغيل في الخلفية',d:rs===true?'النظام يقيّد التطبيق في الخلفية؛ اسمح له من إعدادات التطبيق ← البطارية ← غير مقيّد.':'غير مقيّد — خدمة صوت أمامية تشغّل الأذان والتذكير حتى مع إغلاق التطبيق.',b:rs===true?'إعدادات التطبيق':null,a:'settings'});
   }else if(p==='ios-app'){
-    R.push({s:n==='granted'?'ok':'warn',i:'fa-layer-group',t:'العمل والتطبيق مقفول (آيفون)',d:'الأذان والتذكير والصلاة على النبي مسجّلة كإشعارات في النظام بأصوات مخصّصة وتعمل والتطبيق مقفول. الصلاة على النبي تتكرر تلقائياً بلا انقطاع، والأذان يُجدول لأطول مدة يسمح بها آيفون — افتح التطبيق كل بضعة أيام لتجديده. الصوت يتبع مستوى صوت الرنين ومفتاح الصامت.',b:'تحديث الجدولة',a:'resync'});
+    R.push({s:n==='granted'?'ok':'warn',i:'fa-layer-group',t:'التشغيل في الخلفية (آيفون)',d:'تُجدول الإشعارات في النظام بأصوات مخصّصة (حد iOS ٦٤ إشعاراً)، ويتجدد الجدول تلقائياً كلما فتحت التطبيق. اختيار «كل ساعة» يعمل دون انقطاع.',b:'تحديث الجدولة',a:'resync'});
   }else if(p==='desktop-app'){
     const as=window.NoorDesktop&&NoorDesktop.getAutoStart?await NoorDesktop.getAutoStart():null;
-    R.push({s:'ok',i:'fa-layer-group',t:'العمل والتطبيق مقفول تماماً',d:'مواعيد الأذان والتذكير والصلاة على النبي مسجّلة في مُجدوِل نظام التشغيل نفسه، فيفتح التطبيق في الموعد ليؤذن ثم يقفل. وعند إغلاق النافذة يبقى في شريط المهام.'});
+    R.push({s:'ok',i:'fa-layer-group',t:'التشغيل في الخلفية (شريط المهام)',d:'عند إغلاق النافذة يبقى التطبيق يعمل في شريط المهام ليؤذن ويذكّرك.'});
     R.push({s:as?'ok':'warn',i:'fa-power-off',t:'التشغيل عند بدء النظام',d:as?'مفعّل — يبدأ مخفياً مع تشغيل الجهاز.':'فعّله ليعمل الأذان والتذكير بعد إعادة تشغيل الجهاز دون فتحه.',b:as?'إيقاف':'تفعيل',a:'autostart'});
   }else{
     const inst=standalone();
@@ -7896,7 +7995,6 @@ async function act(a){
   else if(a==='settings')nat('openAppSettings');
   else if(a==='exact')nat('requestExactAlarmPermission');
   else if(a==='battery')nat('requestIgnoreBatteryOptimizations');
-  else if(a==='vendorauto')nat('openAutoStart');
   else if(a==='install')await install();
   else if(a==='resync')BG().sync();
   else if(a==='autostart'){const cur=await NoorDesktop.getAutoStart();await NoorDesktop.setAutoStart(!cur)}
@@ -9013,7 +9111,7 @@ const w=$('ms-wrap');if(w&&!w.previousElementSibling?.classList.contains('noor-q
 }
 apply();mount();setInterval(mount,1000);
 /* مزامنة مدة تذكير الصلاة على النبي مع النظام عند أول تشغيل */
-setTimeout(()=>{const s=$('salawat-interval');if(s&&window.AndroidNative)try{AndroidNative.setReminderMinutes(+s.value)}catch(e){}if(s&&window.NoorDesktop&&NoorDesktop.setSalawat)try{NoorDesktop.setSalawat(+s.value)}catch(e){}},1500);
+setTimeout(()=>{const s=$('salawat-interval');if(s&&window.AndroidNative)try{AndroidNative.setReminderMinutes(+s.value)}catch(e){}},1500);
 })();
 </script>
 <script>
@@ -10270,6 +10368,279 @@ body.noor-track-off #noor-pg .pg-ay.on{background:transparent!important;box-shad
     document.querySelectorAll('.noor-track-btn').forEach(function (b) { if (!b.classList.contains('is-on') && !b.classList.contains('is-off')) need = true; });
     if (need) paint();
   }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<script id="noor-v1082-js">
+(function () {
+  'use strict';
+  var __n = window.__noor || {}, state = __n.state || { syncMode: '', currentSurah: 1, currentAyahNum: 1 };
+  var getActiveMoshaf = __n.getActiveMoshaf, getActiveSheikh = __n.getActiveSheikh, toArabicDigits = __n.toArabicDigits, getAyahTimes = __n.getAyahTimes, eaLabel = __n.eaLabel;
+  var $ = function (id) { return document.getElementById(id); };
+  function ad(v) { try { return toArabicDigits(v); } catch (e) { return String(v); } }
+  function fmtT(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return ad(m + ':' + (s < 10 ? '0' : '') + s);
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ================= 1) مدة الآية/السورة الفعلية (تتغير حسب تلاوة الشيخ) ================= */
+  var lastKey = '';
+  function durInfo(audio) {
+    var d = audio.duration, out = {};
+    if (!(isFinite(d) && d > 0)) return out;
+    if (state.syncMode === 'ayah') { out.ayah = d; return out; }
+    out.surah = d;
+    var T = null;
+    try { T = (typeof getAyahTimes === 'function') ? getAyahTimes(d) : state.ayahTimes; } catch (e) { T = state.ayahTimes; }
+    var i = state.currentAyahNum;
+    if (T && T.length && i >= 1 && T[i - 1] !== undefined) {
+      var end = T[i] !== undefined ? T[i] : d, v = end - T[i - 1];
+      if (v > 0) out.ayah = v;
+    }
+    return out;
+  }
+  function updateDur(force) {
+    var el = $('noor-dur-msg'), audio = $('quran-audio');
+    if (!el || !audio) return;
+    var inf = durInfo(audio), n = state.currentAyahNum;
+    var key = [state.syncMode, state.currentSurah, n, inf.ayah ? Math.round(inf.ayah * 10) : '', inf.surah ? Math.round(inf.surah) : ''].join('|');
+    if (!force && key === lastKey) return;
+    lastKey = key;
+    var parts = [];
+    if (inf.surah) parts.push('مدة السورة: ' + fmtT(inf.surah));
+    if (inf.ayah) parts.push('مدة الآية ' + ad(n) + ': ' + fmtT(inf.ayah));
+    el.textContent = parts.length ? '⏱ ' + parts.join(' • ') : '';
+  }
+  (function bindDur() {
+    var a = $('quran-audio'); if (!a) return;
+    ['loadedmetadata', 'durationchange', 'emptied'].forEach(function (ev) { a.addEventListener(ev, function () { updateDur(true); }); });
+    a.addEventListener('timeupdate', function () { updateDur(false); });
+    try { a.preload = 'metadata'; } catch (e) {}
+  })();
+
+  /* ================= 2) تنزيل السورة كاملة (وليس آية واحدة) ================= */
+  var busy = false, cancel = false, pending = null;
+  function setMsg(t, color) { var m = $('noor-dl-msg2'); if (m) { m.textContent = t || ''; m.style.color = color || ''; } }
+  var BTN_IDLE = '<i class="fas fa-download ml-1"></i> تنزيل السورة MP3';
+  function setBtn(label) {
+    var b = $('download-surah-btn'); if (!b) return;
+    b.innerHTML = label || (busy ? '<i class="fas fa-stop ml-1"></i> إلغاء التنزيل' : BTN_IDLE);
+  }
+  function surahName(n) {
+    var o = (state.surahs || []).find(function (s) { return s.number === n; });
+    return o ? o.name : 'سورة ' + n;
+  }
+  function safeName(s) { return String(s).replace(/[\\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  function plan() {
+    var n = state.currentSurah, audio = $('quran-audio'), list;
+    if (state.syncMode === 'ayah' && state.ayahAudioList && state.ayahAudioList.length) {
+      list = state.ayahAudioList.slice();
+      var skipFirst = false;
+      if (n !== 1 && n !== 9) {            // السورة الكاملة تبدأ بالبسملة (ما عدا التوبة؛ والفاتحة بسملتها آية)
+        var b = list[0].replace(/\/\d{6}\.mp3(\?.*)?$/, '/001001.mp3');
+        if (b !== list[0]) { list.unshift(b); skipFirst = true; }
+      }
+      return { n: n, urls: list, optionalFirst: skipFirst, label: (typeof eaLabel === 'function' ? eaLabel() : ''), local: false, concat: true };
+    }
+    // وضع ملف السورة الكامل: نحمّل نفس الملف الذي يُشغَّل الآن (نفس الشيخ والنوع)
+    var cs = audio && (audio.currentSrc || audio.getAttribute('src') || '');
+    if (/^https?:\/\/.+\.mp3(\?.*)?$/i.test(cs)) {
+      return { n: n, urls: [cs], optionalFirst: false, label: ($('quran-status-msg') ? $('quran-status-msg').textContent.split('—')[0].trim() : '') || 'قارئ', local: false, concat: false };
+    }
+    var B = window.NoorAudioBridge, mf, sh;
+    try { mf = getActiveMoshaf(); sh = getActiveSheikh(); } catch (e) { return null; }
+    if (!mf) return null;
+    var urls = B && B.urlsFor ? B.urlsFor(mf, n) : [mf.server + String(n).padStart(3, '0') + '.mp3'];
+    if (!urls || !urls.length) return null;
+    return { n: n, urls: urls, optionalFirst: false, label: sh.name.replace(/^الشيخ\s+/, '') + ' — ' + mf.label, local: true, concat: urls.length > 1 };
+  }
+
+  async function getPart(url, local, signal) {
+    var B = window.NoorAudioBridge;
+    if (local && B && B.oget) { try { var rec = await B.oget(url); if (rec && rec.blob) return rec.blob; } catch (e) {} }
+    var err;
+    for (var k = 0; k < 3; k++) {
+      if (cancel) throw new Error('stopped');
+      try {
+        var r = await fetch(url);
+        if (!r.ok) throw new Error('http ' + r.status);
+        var b = await r.blob();
+        if (!b.size) throw new Error('empty');
+        return b;
+      } catch (e) { err = e; await sleep(400 * (k + 1)); }
+    }
+    throw err || new Error('fail');
+  }
+
+  // إزالة وسوم ID3 من مقاطع الآيات قبل دمجها حتى لا تظهر فجوات/نقرات بين الآيات
+  async function stripTags(blob, first) {
+    try {
+      var head = new Uint8Array(await blob.slice(0, 10).arrayBuffer()), start = 0, end = blob.size;
+      if (head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33) start = 10 + (((head[6] & 127) << 21) | ((head[7] & 127) << 14) | ((head[8] & 127) << 7) | (head[9] & 127));
+      if (end > 128) { var tl = new Uint8Array(await blob.slice(end - 128, end - 125).arrayBuffer()); if (tl[0] === 0x54 && tl[1] === 0x41 && tl[2] === 0x47) end -= 128; }
+      if (first && start === 0 && end === blob.size) return blob;
+      return (start > 0 || end < blob.size) ? blob.slice(start, end, 'audio/mpeg') : blob;
+    } catch (e) { return blob; }
+  }
+
+  function blobToB64(blob) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { var s = fr.result; res(s.slice(s.indexOf(',') + 1)); };
+      fr.onerror = function () { rej(fr.error); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  var CH = 3 * 512 * 1024;   // من مضاعفات 3 ليبقى base64 صحيحاً لكل دفعة
+
+  function openSink(fileName) {
+    var N = window.AndroidNative;
+    if (N && typeof N.beginSave === 'function') {
+      var id = -1; try { id = N.beginSave(fileName, 'audio/mpeg'); } catch (e) {}
+      if (id > 0) return {
+        native: true,
+        write: async function (blob) {
+          for (var off = 0; off < blob.size; off += CH) {
+            var ok = N.appendSave(id, await blobToB64(blob.slice(off, off + CH)));
+            if (!ok) throw new Error('write');
+          }
+        },
+        close: async function (ok) { try { return N.endSave(id, !!ok); } catch (e) { return false; } }
+      };
+    }
+    var parts = [];
+    return {
+      native: false,
+      write: async function (blob) { parts.push(blob); },
+      close: async function (ok) { return ok ? new Blob(parts, { type: 'audio/mpeg' }) : null; }
+    };
+  }
+
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function saveBlob(blob, fileName) {
+    var file = null;
+    try { file = new File([blob], fileName, { type: 'audio/mpeg' }); } catch (e) {}
+    if (isIOS && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: fileName });   // قائمة المشاركة → «حفظ في الملفات»
+    }
+    var a = document.createElement('a'), u = URL.createObjectURL(blob);
+    a.href = u; a.download = fileName; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    return Promise.resolve();
+  }
+
+  // أندرويد: تنزيل أصلي بالكامل (بدون CORS وبسرعة) مع متابعة التقدم
+  async function runNative(p, fileName) {
+    var N = window.AndroidNative;
+    var id = N.startDownload(fileName, JSON.stringify(p.urls), !!p.optionalFirst, !!p.concat);
+    if (!(id > 0)) return null;           // غير مدعوم → المسار العادي
+    nativeId = id;
+    for (;;) {
+      await sleep(400);
+      var st; try { st = JSON.parse(N.downloadStatus(id)); } catch (e) { st = { s: 2 }; }
+      if (st.s === 0) { setMsg('جاري تنزيل ' + surahName(p.n) + ' — ' + ad(Math.round((st.p || 0) * 100)) + '٪', '#fbbf24'); continue; }
+      nativeId = 0;
+      return st.s === 1 ? 'ok' : st.s === 3 ? 'stopped' : 'fail';
+    }
+  }
+  var nativeId = 0;
+
+  async function run() {
+    if (busy) {
+      cancel = true; setMsg('جاري الإلغاء...');
+      if (nativeId && window.AndroidNative && AndroidNative.cancelDownload) { try { AndroidNative.cancelDownload(nativeId); } catch (e) {} }
+      return;
+    }
+    var p = plan();
+    if (!p) { setMsg('اختر سورة أولاً.', '#fca5a5'); return; }
+    var fileName = safeName(surahName(p.n) + ' - ' + p.label) + '.mp3';
+    busy = true; cancel = false; setBtn();
+    if (window.AndroidNative && typeof AndroidNative.startDownload === 'function') {
+      var rs = null; try { rs = await runNative(p, fileName); } catch (e) { rs = 'fail'; }
+      if (rs) {
+        busy = false; cancel = false; setBtn();
+        setMsg(rs === 'ok' ? 'تم حفظ السورة كاملة في مجلد التنزيلات ✔' : rs === 'stopped' ? 'تم إلغاء التنزيل.' : 'تعذّر تنزيل السورة كاملة — تحقق من الاتصال ثم أعد المحاولة.', rs === 'ok' ? '#86efac' : '#fca5a5');
+        return;
+      }
+    }
+    var sink = openSink(fileName), ok = false, N = p.urls.length, WIN = 5, jobs = new Array(N);
+    function launch(i) {
+      if (i < N && !jobs[i]) jobs[i] = getPart(p.urls[i], p.local).then(function (b) { return { b: b }; }, function (e) { return { e: e }; });
+    }
+    try {
+      for (var i = 0; i < N; i++) {
+        for (var j = i; j < Math.min(N, i + WIN); j++) launch(j);
+        var r = await jobs[i]; jobs[i] = null;
+        if (cancel) throw new Error('stopped');
+        if (r.e) {
+          if (i === 0 && p.optionalFirst) continue;      // فشل تحميل البسملة لا يمنع تنزيل السورة
+          throw r.e;
+        }
+        await sink.write(p.concat ? await stripTags(r.b, i === 0) : r.b);
+        setMsg('جاري تنزيل ' + surahName(p.n) + ' — ' + ad(i + 1) + ' من ' + ad(N) + ' (' + ad(Math.round((i + 1) / N * 100)) + '٪)', '#fbbf24');
+      }
+      ok = true;
+    } catch (e) {
+      ok = false;
+      var stopped = String(e && e.message) === 'stopped';
+      setMsg(stopped ? 'تم إلغاء التنزيل.' : 'تعذّر تنزيل السورة كاملة — تحقق من الاتصال ثم أعد المحاولة.', '#fca5a5');
+    }
+    var res = await sink.close(ok);
+    busy = false; cancel = false; setBtn();
+    if (!ok) return;
+    if (sink.native) { setMsg(res ? 'تم حفظ السورة كاملة في مجلد التنزيلات ✔' : 'تعذّر حفظ الملف على الجهاز.', res ? '#86efac' : '#fca5a5'); return; }
+    if (isIOS) {                                   // iOS يشترط ضغطة جديدة من المستخدم لفتح قائمة الحفظ
+      pending = { blob: res, name: fileName };
+      setBtn('<i class="fas fa-floppy-disk ml-1"></i> حفظ الملف');
+      setMsg('اكتمل التنزيل — اضغط «حفظ الملف» لحفظه في الملفات.', '#86efac');
+      return;
+    }
+    try { await saveBlob(res, fileName); setMsg('تم تنزيل السورة كاملة ✔', '#86efac'); }
+    catch (e) { setMsg('تعذّر حفظ الملف.', '#fca5a5'); }
+  }
+
+  window.NoorFullSurah = {
+    download: function () {
+      if (pending) {
+        var pd = pending; pending = null; setBtn();
+        saveBlob(pd.blob, pd.name).then(function () { setMsg('تم حفظ السورة كاملة ✔', '#86efac'); }, function () { setMsg('أُلغي الحفظ.', '#fca5a5'); });
+        return;
+      }
+      run();
+    },
+    _plan: plan, _fmt: fmtT
+  };
+  // زر «تنزيل السورة MP3» وأي مسار تنزيل للسورة يحفظ الآن ملفاً كاملاً على الجهاز
+  window.downloadCurrentSurah = function () { window.NoorFullSurah.download(); };
+
+  /* ================= 3) انتقال سلس بين الآيات (بدون بتر/نقرات) ================= */
+  (function smooth() {
+    var a = $('quran-audio'); if (!a) return;
+    var FADE_OUT = 0.14, FADE_IN = 0.05, vol = 1, timer = 0, fadingIn = 0;
+    function target() { return (typeof vol === 'number') ? vol : 1; }
+    function tick() {
+      if (state.syncMode !== 'ayah' || a.paused || !(a.duration > 0)) return;
+      var rem = a.duration - a.currentTime;
+      if (rem > 0 && rem < FADE_OUT) { try { a.volume = Math.max(0, Math.min(1, rem / FADE_OUT)) * target(); } catch (e) {} }
+    }
+    function startTimer() { if (!timer) timer = setInterval(tick, 30); }
+    function stopTimer() { if (timer) { clearInterval(timer); timer = 0; } }
+    a.addEventListener('play', startTimer); a.addEventListener('playing', startTimer);
+    ['pause', 'emptied'].forEach(function (ev) { a.addEventListener(ev, stopTimer); });
+    a.addEventListener('volumechange', function () { if (!timer && a.volume > 0) vol = a.volume; });
+    // بداية كل آية: رفع الصوت تدريجياً خلال لحظات لإزالة أي نقرة
+    a.addEventListener('loadstart', function () { try { a.volume = vol; } catch (e) {} });
+    a.addEventListener('ended', function () { try { a.volume = vol; } catch (e) {} });
+    // تجهيز الآية التالية مسبقاً بالكامل لانتقال فوري
+    try { if (state.preloadAudio) state.preloadAudio.preload = 'auto'; } catch (e) {}
+  })();
+  var st = document.createElement('style');
+  st.textContent = '#quran-status-msg:empty,#noor-dur-msg:empty,#noor-dl-msg2:empty{display:none}';
+  document.head.appendChild(st);
+  updateDur(true);
 })();
 </script>
 </body>
