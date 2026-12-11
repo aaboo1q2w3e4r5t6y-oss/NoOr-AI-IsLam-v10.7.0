@@ -1,1 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور الإسلام • v10.7.0 — التحميل الرسمي</title>
 
+  <link rel="icon" type="image/x-icon" href="icon_3.ico" />
+  <link rel="shortcut icon" href="icon_3.ico" />
+  <link rel="apple-touch-icon" href="icon_3.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #050b0e;
+      --bg-card: rgba(10, 20, 26, 0.9);
+      --bg-card-elevated: rgba(14, 27, 35, 0.96);
+      --gold: #e7be72;
+      --gold-bright: #ffe09a;
+      --emerald: #10a36f;
+      --emerald-bright: #17c789;
+      --emerald-glow: rgba(16, 163, 111, 0.36);
+      --text-main: #f4f8fa;
+      --text-muted: #9db1ba;
+      --border-gold: rgba(231, 190, 114, 0.2);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 163, 111, 0.16), transparent 48%),
+        radial-gradient(circle at 85% 18%, rgba(231, 190, 114, 0.11), transparent 42%),
+        radial-gradient(circle at 15% 78%, rgba(17, 88, 108, 0.16), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    .islamic-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 46px),
+        repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 46px);
+      mask-image: radial-gradient(circle at 50% 25%, black 18%, transparent 84%);
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 18px 0;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(9, 18, 24, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 10px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 154, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 12px var(--emerald-bright);
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .version-tag {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link-btn {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 11px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link-btn:hover {
+      color: var(--gold-bright);
+      border-color: rgba(231, 190, 114, 0.35);
+      background: rgba(231, 190, 114, 0.08);
+    }
+
+    .tasbeeh-btn {
+      background: rgba(20, 35, 44, 0.92);
+      border: 1px solid rgba(231, 190, 114, 0.28);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tasbeeh-btn:hover {
+      border-color: var(--gold);
+      background: rgba(28, 48, 59, 0.96);
+      box-shadow: 0 0 16px rgba(231, 190, 114, 0.22);
+    }
+
+    .tasbeeh-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tasbeeh-count {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(231, 190, 114, 0.35);
+      background: rgba(231, 190, 114, 0.08);
+    }
+
+    /* البطاقة الرئيسية */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(13, 26, 34, 0.95), rgba(7, 15, 20, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px 30px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 224, 154, 0.18);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      height: 230px;
+      background: radial-gradient(circle, rgba(231, 190, 114, 0.18), transparent 72%);
+      pointer-events: none;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-halo {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, rgba(255, 224, 154, 0.75), transparent, rgba(23, 199, 137, 0.45), transparent);
+      animation: spinHalo 9s linear infinite;
+      filter: blur(2px);
+    }
+
+    @keyframes spinHalo {
+      to { transform: rotate(360deg); }
+    }
+
+    .logo-img {
+      position: relative;
+      z-index: 2;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 224, 154, 0.72);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(231, 190, 114, 0.28);
+      background: #0b1c26;
+      transition: transform 0.35s ease;
+    }
+
+    .logo-wrapper:hover .logo-img {
+      transform: scale(1.06) rotate(2deg);
+    }
+
+    .badge-version {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(231, 190, 114, 0.11);
+      border: 1px solid rgba(231, 190, 114, 0.34);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(2.25rem, 5vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      background: linear-gradient(120deg, #fff3cf 0%, #e7be72 45%, #fff6dc 75%, #d3a24c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .dedication-line {
+      color: var(--gold-bright);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin: 0 auto 22px;
+      line-height: 1.75;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 30, 38, 0.85);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(231, 190, 114, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f5ce80, #d4a24a);
+      color: #091116;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(231, 190, 114, 0.34);
+    }
+
+    /* شبكة بطاقات التحميل */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .downloads-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .brand-pill, .nav-actions {
+        justify-content: center;
+      }
+      .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .platform-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .platform-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(231, 190, 114, 0.15), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(231, 190, 114, 0.45);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58), 0 0 25px rgba(231, 190, 114, 0.11);
+    }
+
+    .platform-card:hover::before {
+      opacity: 1;
+    }
+
+    .platform-card.hidden-card {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-badge {
+      background: rgba(231, 190, 114, 0.1);
+      border: 1px solid rgba(231, 190, 114, 0.26);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .platform-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mini-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(231, 190, 114, 0.55);
+      flex-shrink: 0;
+    }
+
+    .platform-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .platform-name .en-sub {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      min-height: 48px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: rgba(231, 190, 114, 0.45);
+      background: rgba(231, 190, 114, 0.12);
+      color: var(--gold-bright);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--emerald-bright);
+      background: rgba(16, 163, 111, 0.2);
+      color: #6ef2c2;
+    }
+
+    .download-btn {
+      position: relative;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      color: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 8px 20px var(--emerald-glow);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .download-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(23, 199, 137, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .download-btn:hover::after {
+      left: 140%;
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+    }
+
+    .guide-btn {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .guide-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(231, 190, 114, 0.28);
+      background: rgba(231, 190, 114, 0.06);
+    }
+
+    /* قسم الإرشادات العامة */
+    .info-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .info-panel h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .info-panel p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    /* نافذة الإرشادات */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card-elevated);
+      border: 1px solid rgba(231, 190, 114, 0.34);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.78);
+      animation: popUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.94) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .close-modal-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      background: rgba(12, 24, 30, 0.96);
+      border: 1px solid rgba(231, 190, 114, 0.45);
+      color: var(--text-main);
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="islamic-pattern" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>نور الإسلام</span>
+        <span class="version-tag">• v10.7.0</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#downloadsGrid" class="nav-link-btn">التحميلات</a>
+        <a href="#setupGuide" class="nav-link-btn">التثبيت</a>
+        <button type="button" class="tasbeeh-btn" id="tasbeehBtn" title="اضغط للتسبيح">
+          سبّح: <span class="tasbeeh-count" id="tasbeehCount">0</span>
+        </button>
+        <button type="button" class="reset-btn" id="resetTasbeehBtn" title="تصفير العداد">
+          تصفير
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-card" aria-label="مقدمة التحميل">
+      <div class="logo-wrapper">
+        <div class="logo-halo" aria-hidden="true"></div>
+        <img
+          src="icon_3.ico"
+          alt="شعار نور الإسلام"
+          class="logo-img"
+          id="mainLogo"
+        />
+      </div>
+
+      <div class="badge-version">
+        <span>الإصدار الرسمي v10.7.0</span>
+      </div>
+
+      <h1 class="hero-title">نور الإسلام</h1>
+      <p class="dedication-line">إهداء وتوثيق صوتي: الشيخ إبراهيم الإسكندراني</p>
+      <p class="hero-subtitle">
+        اختر نسختك للتحميل الفوري المباشر، أو اضغط على زر النسخ لحفظ رابط التحميل أو الإرشادات لمعرفة خطوات التشغيل.
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="تصفية حسب الأجهزة">
+        <button type="button" class="filter-btn active" data-filter="all">الكل (5)</button>
+        <button type="button" class="filter-btn" data-filter="mobile">الهواتف (2)</button>
+        <button type="button" class="filter-btn" data-filter="desktop">سطح المكتب (3)</button>
+      </div>
+    </section>
+
+    <main class="downloads-grid" id="downloadsGrid">
+      <!-- 1. أندرويد -->
+      <article class="platform-card" data-category="mobile" data-platform="android">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">نسخة الهواتف</span>
+            <div class="platform-title-wrap">
+              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <h2 class="platform-name">أندرويد <span class="en-sub">(Android)</span></h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            نسخة التطبيق المخصصة لهواتف وأجهزة أندرويد للتحميل والتجربة المباشرة.
+          </p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="android">نسخ</button>
+            <button type="button" class="download-btn" data-download="android">تحميل الآن</button>
+          </div>
+          <button type="button" class="guide-btn" data-guide="android">إرشادات</button>
+        </div>
+      </article>
+
+      <!-- 2. آيفون / iOS -->
+      <article class="platform-card" data-category="mobile" data-platform="ios">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">نسخة الهواتف</span>
+            <div class="platform-title-wrap">
+              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <h2 class="platform-name">آيفون / <span class="en-sub">iOS</span></h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            نسخة الإصدار v10.7.0 المخصصة لأجهزة iOS والآيفون للتحميل المباشر.
+          </p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="ios">نسخ</button>
+            <button type="button" class="download-btn" data-download="ios">تحميل الآن</button>
+          </div>
+          <button type="button" class="guide-btn" data-guide="ios">إرشادات</button>
+        </div>
+      </article>
+
+      <!-- 3. ويندوز -->
+      <article class="platform-card" data-category="desktop" data-platform="windows">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">سطح المكتب</span>
+            <div class="platform-title-wrap">
+              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <h2 class="platform-name">ويندوز <span class="en-sub">(Windows)</span></h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            نسخة الإصدار v10.7.0 المخصصة لأجهزة سطح المكتب بنظام ويندوز.
+          </p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="windows">نسخ</button>
+            <button type="button" class="download-btn" data-download="windows">تحميل الآن</button>
+          </div>
+          <button type="button" class="guide-btn" data-guide="windows">إرشادات</button>
+        </div>
+      </article>
+
+      <!-- 4. ماك -->
+      <article class="platform-card" data-category="desktop" data-platform="macos">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">سطح المكتب</span>
+            <div class="platform-title-wrap">
+              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <h2 class="platform-name">ماك <span class="en-sub">(macOS)</span></h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            نسخة الإصدار v10.7.0 المتاحة للتحميل المباشر لأجهزة ماك.
+          </p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="macos">نسخ</button>
+            <button type="button" class="download-btn" data-download="macos">تحميل الآن</button>
+          </div>
+          <button type="button" class="guide-btn" data-guide="macos">إرشادات</button>
+        </div>
+      </article>
+
+      <!-- 5. لينكس -->
+      <article class="platform-card" data-category="desktop" data-platform="linux">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">سطح المكتب</span>
+            <div class="platform-title-wrap">
+              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <h2 class="platform-name">لينكس <span class="en-sub">(Linux)</span></h2>
+            </div>
+          </div>
+          <p class="card-desc">
+            نسخة الإصدار v10.7.0 المخصصة لأنظمة لينكس للتحميل المباشر.
+          </p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button type="button" class="copy-btn" data-copy="linux">نسخ</button>
+            <button type="button" class="download-btn" data-download="linux">تحميل الآن</button>
+          </div>
+          <button type="button" class="guide-btn" data-guide="linux">إرشادات</button>
+        </div>
+      </article>
+    </main>
+
+    <section class="info-panel" id="setupGuide">
+      <h2>إرشادات سريعة للتحميل والتشغيل</h2>
+      <p>
+        عند الضغط على «تحميل الآن» يبدأ الانتقال المباشر لتحميل الملف المحدد دون عرض روابط مكشوفة في الصفحة، ويمكنك استخدام زر «نسخ» لنسخ رابط التحميل في الحافظة وقت الحاجة.
+      </p>
+    </section>
+  </div>
+
+  <!-- نافذة الإرشادات -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">إرشادات التحميل</h3>
+        <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <ul class="modal-list" id="modalSteps"></ul>
+      <div class="modal-footer">
+        <button type="button" class="tasbeeh-btn" id="modalOkBtn">فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DOWNLOAD_LINKS = {
+      android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519840400",
+      ios: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519625420",
+      windows: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519900137",
+      macos: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518214709",
+      linux: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518019977"
+    };
+
+    const PLATFORM_GUIDES = {
+      android: {
+        title: "إرشادات نسخة أندرويد (Android)",
+        steps: [
+          "اضغط على زر «تحميل الآن» لفتح رابط التحميل مباشرة.",
+          "بعد تنزيل الملف، افتحه من مجلد التنزيلات أو شريط الإشعارات.",
+          "اسمح بالتثبيت إذا طلب النظام ذلك ثم افتح التطبيق."
+        ]
+      },
+      ios: {
+        title: "إرشادات نسخة آيفون (iOS)",
+        steps: [
+          "اضغط على زر «تحميل الآن» لفتح رابط التحميل مباشرة.",
+          "اتبع خطوات التثبيت المناسبة لجهاز iOS بعد تنزيل الملف.",
+          "فعّل الثقة بالمطور من الإعدادات إذا لزم الأمر ثم افتح التطبيق."
+        ]
+      },
+      windows: {
+        title: "إرشادات نسخة ويندوز (Windows)",
+        steps: [
+          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف النسخة.",
+          "شغّل الملف بعد اكتمال التنزيل واتبع التعليمات الظاهرة.",
+          "إذا ظهرت رسالة حماية من ويندوز، اختر «معلومات إضافية» ثم «تشغيل على أي حال»."
+        ]
+      },
+      macos: {
+        title: "إرشادات نسخة ماك (macOS)",
+        steps: [
+          "اضغط على زر «تحميل الآن» لتنزيل ملف النسخة.",
+          "فك الضغط أو افتح الملف على جهاز ماك ثم انقله إلى مجلد التطبيقات إذا لزم الأمر.",
+          "شغّل التطبيق واستمتع بالاستخدام."
+        ]
+      },
+      linux: {
+        title: "إرشادات نسخة لينكس (Linux)",
+        steps: [
+          "اضغط على زر «تحميل الآن» لتنزيل ملف النسخة.",
+          "استخرج الملف أو امنحه صلاحية التشغيل حسب نوع الحزمة في نظام لينكس.",
+          "شغّل التطبيق مباشرة من مدير الملفات أو الطرفية."
+        ]
+      }
+    };
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2500);
+    }
+
+    // عداد السبحة
+    const TASBEEH_STORAGE_KEY = "noor_islam_v1070_tasbeeh";
+    const tasbeehCountEl = document.getElementById("tasbeehCount");
+    const tasbeehBtn = document.getElementById("tasbeehBtn");
+    const resetTasbeehBtn = document.getElementById("resetTasbeehBtn");
+
+    let tasbeehCount = parseInt(localStorage.getItem(TASBEEH_STORAGE_KEY) || "0", 10);
+    if (Number.isNaN(tasbeehCount) || tasbeehCount < 0) tasbeehCount = 0;
+    tasbeehCountEl.textContent = tasbeehCount;
+
+    function updateTasbeeh(val) {
+      tasbeehCount = val;
+      tasbeehCountEl.textContent = tasbeehCount;
+      localStorage.setItem(TASBEEH_STORAGE_KEY, String(tasbeehCount));
+    }
+
+    tasbeehBtn.addEventListener("click", () => {
+      updateTasbeeh(tasbeehCount + 1);
+      spawnSparkBurst(tasbeehBtn);
+    });
+
+    resetTasbeehBtn.addEventListener("click", () => {
+      updateTasbeeh(0);
+      showToast("تم تصفير عداد التسبيح");
+    });
+
+    // الفلاتر
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const platformCards = document.querySelectorAll(".platform-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        platformCards.forEach((card) => {
+          const category = card.dataset.category;
+          card.classList.toggle("hidden-card", filter !== "all" && category !== filter);
+        });
+      });
+    });
+
+    // تحميل فوري مباشر عند الضغط على تحميل الآن
+    function triggerDirectDownload(platformKey) {
+      const url = DOWNLOAD_LINKS[platformKey];
+      if (!url) return;
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.rel = "noopener noreferrer";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("جاري فتح التحميل...");
+    }
+
+    document.querySelectorAll("[data-download]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        spawnSparkBurst(btn);
+        triggerDirectDownload(btn.dataset.download);
+      });
+    });
+
+    // نسخ الرابط في الحافظة دون إظهاره في الصفحة
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const url = DOWNLOAD_LINKS[btn.dataset.copy] || "";
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = url;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          const originalText = btn.textContent;
+          btn.textContent = "تم النسخ ✓";
+          btn.classList.add("copied");
+          showToast("تم نسخ رابط التحميل");
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove("copied");
+          }, 1600);
+        } catch {
+          showToast("تعذر النسخ تلقائياً");
+        }
+      });
+    });
+
+    // نافذة الإرشادات
+    const modal = document.getElementById("guideModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSteps = document.getElementById("modalSteps");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalOkBtn = document.getElementById("modalOkBtn");
+
+    function openGuideModal(platformKey) {
+      const info = PLATFORM_GUIDES[platformKey];
+      if (!info) return;
+      modalTitle.textContent = info.title;
+      modalSteps.innerHTML = info.steps
+        .map((step, idx) => `<li><strong>${idx + 1}.</strong> ${step}</li>`)
+        .join("");
+      modal.classList.add("open");
+    }
+
+    function closeGuideModal() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-guide]").forEach((btn) => {
+      btn.addEventListener("click", () => openGuideModal(btn.dataset.guide));
+    });
+
+    closeModalBtn.addEventListener("click", closeGuideModal);
+    modalOkBtn.addEventListener("click", closeGuideModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeGuideModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeGuideModal();
+    });
+
+    // إضاءة تتبع المؤشر
+    platformCards.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", `${x}%`);
+        card.style.setProperty("--my", `${y}%`);
+      });
+    });
+
+    // جسيمات ذهبية ونجوم هادئة في الخلفية + شرارات عند الضغط
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 48 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.6,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -Math.random() * 0.35 - 0.08,
+      alpha: Math.random() * 0.65 + 0.2,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    const sparks = [];
+    function spawnSparkBurst(el) {
+      if (prefersReducedMotion) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 14; i++) {
+        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+        const speed = Math.random() * 2.8 + 1.2;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          size: Math.random() * 2.4 + 1.2
+        });
+      }
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += 0.025;
+
+        if (s.y < -10) {
+          s.y = height + 10;
+          s.x = Math.random() * width;
+        }
+        if (s.x < -10) s.x = width + 10;
+        if (s.x > width + 10) s.x = -10;
+
+        const twinkle = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 224, 154, ${twinkle.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.life -= 0.032;
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 224, 150, ${p.life.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(renderParticles);
+      }
+    }
+
+    renderParticles();
+  </script>
+</body>
+</html>
