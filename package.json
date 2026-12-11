@@ -1,0 +1,88 @@
+{
+  "name": "noor-islam",
+  "version": "10.7.0",
+  "description": "نور الإسلام - المنصة الإيمانية الشاملة",
+  "author": {
+    "name": "Noor Islam",
+    "email": "noor@example.com"
+  },
+  "homepage": "https://github.com/",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --ia32 --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0",
+    "@capacitor/ios": "6.2.0",
+    "@capacitor/local-notifications": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "6.2.0",
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.noor.islam",
+    "productName": "Noor Islam",
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "legalTrademarks": "Noor Islam"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Noor-Islam-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.lifestyle",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": "-",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "للبحث الصوتي",
+        "NSCameraUsageDescription": "للكاميرا",
+        "NSLocationUsageDescription": "لحساب مواقيت الصلاة والقبلة",
+        "NSLocationWhenInUseUsageDescription": "لحساب مواقيت الصلاة والقبلة"
+      },
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Noor-Islam-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "Noor Islam <noor@example.com>",
+      "artifactName": "Noor-Islam-${version}-linux-${arch}.${ext}",
+      "executableName": "noor-islam"
+    },
+    "buildVersion": "10.7.0",
+    "portable": {
+      "artifactName": "Noor-Islam-Portable-${version}.${ext}"
+    }
+  }
+}

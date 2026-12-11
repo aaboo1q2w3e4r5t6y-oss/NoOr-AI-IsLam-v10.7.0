@@ -1,0 +1,84 @@
+name: Build all platforms
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install
+      - run: npx cap add android
+      - run: node scripts/patch-android.js
+      - run: npx capacitor-assets generate --android
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Noor-Islam-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: Noor-Islam-Android.apk }
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx cap add ios
+      - name: xcodeproj gem (لإضافة أصوات الإشعارات لمشروع Xcode)
+        run: ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document
+      - run: chmod +x scripts/patch-ios.sh
+      - run: ./scripts/patch-ios.sh
+      - run: npx capacitor-assets generate --ios
+      - run: npx cap sync ios
+      - name: Build unsigned IPA
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ../../Noor-Islam-iOS-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-ipa, path: Noor-Islam-iOS-unsigned.ipa }
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-14, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - if: matrix.os == 'windows-latest'
+        run: npm run dist:win
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - if: matrix.os == 'macos-14'
+        run: npm run dist:mac -- --x64 --arm64
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - if: matrix.os == 'ubuntu-latest'
+        run: npm run dist:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, ios, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/* }
