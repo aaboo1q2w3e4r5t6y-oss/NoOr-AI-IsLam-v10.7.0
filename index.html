@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور الإسلام • بوابة التحميل الرسمية — الشيخ إبراهيم الإسكندراني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #040907;
+      --bg-1: #07120e;
+      --bg-2: #0b1b15;
+      --card: rgba(10, 25, 20, 0.86);
+      --card-hover: rgba(14, 36, 28, 0.96);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dark: #059669;
+      --gold: #e4ba60;
+      --gold-light: #f6dc9c;
+      --ink: #f3f7f5;
+      --muted: #98afa5;
+      --line: rgba(228, 186, 96, 0.22);
+      --line-em: rgba(16, 185, 129, 0.45);
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-0);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* إضاءة عميقة ونقش هندسي إسلامي */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 20% 14%, rgba(16, 185, 129, 0.15), transparent 42%),
+        radial-gradient(circle at 80% 18%, rgba(228, 186, 96, 0.13), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(6, 78, 59, 0.24), transparent 55%),
+        linear-gradient(180deg, #040907 0%, #07120e 52%, #030706 100%);
+    }
+
+    .geo-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.045;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='110' height='110' viewBox='0 0 110 110' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e4ba60' stroke-width='1'%3E%3Cpolygon points='55,6 70,35 102,35 76,55 86,87 55,68 24,87 34,55 8,35 40,35'/%3E%3Ccircle cx='55' cy='55' r='41' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 110px 110px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* شريط علوي مضغوط */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(4, 9, 7, 0.84);
+      border-bottom: 1px solid rgba(228, 186, 96, 0.15);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      gap: 12px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .topbar-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(228, 186, 96, 0.18);
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--gold-light);
+      border-color: rgba(228, 186, 96, 0.45);
+      background: rgba(228, 186, 96, 0.1);
+    }
+
+    /* بطاقة الهوية وأيقونة التطبيق الرئيسية */
+    .hero-panel {
+      margin: 26px auto 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+      opacity: 0.9;
+    }
+
+    .app-icon-stage {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--emerald));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(228, 186, 96, 0.22);
+    }
+
+    .app-icon-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      background: radial-gradient(circle at 30% 25%, #133126, #07140f 75%);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+    }
+
+    .version-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      background: rgba(228, 186, 96, 0.12);
+      border: 1px solid rgba(228, 186, 96, 0.34);
+      padding: 3px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .sheikh-subtitle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      max-width: 640px;
+      margin: 0 auto 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .platform-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-chip {
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(228, 186, 96, 0.2);
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .tab-chip:hover,
+    .tab-chip.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--line-em);
+      color: var(--emerald-bright);
+    }
+
+    .mini-disclaimer {
+      font-size: 0.78rem;
+      color: #849c92;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* شبكة بطاقات التحميل */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dl-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: var(--line-em);
+    }
+
+    .dl-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dl-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dl-mini-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(228, 186, 96, 0.12);
+      border: 1px solid rgba(228, 186, 96, 0.28);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dl-platform-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .dl-code-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(228, 186, 96, 0.1);
+      border: 1px solid rgba(228, 186, 96, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dl-card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .dl-url-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      color: #8eb3a5;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 6px 8px;
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dl-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary-dl {
+      flex: 1;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary-dl:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-mini {
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(228, 186, 96, 0.14);
+      border-color: rgba(228, 186, 96, 0.4);
+      color: var(--gold-light);
+    }
+
+    .btn-guide-full {
+      width: 100%;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 6px 10px;
+      border-radius: 9px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-guide-full:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* صندوق إرشادات التحميل والتثبيت */
+    .guide-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .guide-box h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .guide-box p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px 16px 32px;
+      font-size: 0.74rem;
+      color: #6d857b;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #0a1b15;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(228, 186, 96, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(228, 186, 96, 0.35);
+      padding: 7px 16px;
+      border-radius: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0d2a20;
+      border: 1px solid var(--emerald);
+      color: #ecfdf5;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .downloads-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        padding: 24px 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="geo-pattern"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-brand">
+        <span>✦</span>
+        <span>نور الإسلام • v10.7.0</span>
+      </div>
+      <div class="topbar-pills">
+        <a href="#downloads" class="pill-btn">التحميلات</a>
+        <a href="#guide" class="pill-btn">التثبيت</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-panel">
+      <div class="app-icon-stage" title="أيقونة التطبيق">
+        <div class="app-icon-box">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            <path d="M18.5 3.5v3"/>
+            <path d="M20 5h-3"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="version-badge">الإصدار الرسمي v10.7.0</div>
+      <h1 class="hero-title">نور الإسلام</h1>
+      <div class="sheikh-subtitle">إهداء وتوثيق صوتي: الشيخ إبراهيم الإسكندراني</div>
+      <p class="hero-desc">
+        حزم التحميل المباشرة للإصدار v10.7.0 لمشروع NoOr AI Islam بتصميم إسلامي داكن يجمع بين الفخامة والوضوح وسهولة الوصول إلى الروابط الكاملة.
+      </p>
+
+      <div class="platform-tabs" id="filterTabs">
+        <button type="button" class="tab-chip active" data-filter="all">الكل (5)</button>
+        <button type="button" class="tab-chip" data-filter="mobile">الهواتف</button>
+        <button type="button" class="tab-chip" data-filter="desktop">سطح المكتب</button>
+      </div>
+
+      <p class="mini-disclaimer">
+        تنويه: روابط الـ Artifacts من GitHub Actions قد تتطلب تسجيل الدخول أو تنتهي صلاحيتها بعد فترة الحفظ؛ وللإتاحة العامة الدائمة يُفضّل إرفاق الملفات في GitHub Releases. كما أن الصورة التي ظهرت في الرسالة السابقة لم يُؤكَّد تطابقها الأرشيفي بشكل قاطع، ولذلك نستخدم أيقونة التطبيق الموحدة أعلاه.
+      </p>
+    </section>
+
+    <section id="downloads" class="downloads-grid"></section>
+
+    <section id="guide" class="guide-box">
+      <h2>إرشادات التحميل والتثبيت</h2>
+      <p>
+        اختر البطاقة المناسبة للانتقال إلى رابط التحميل المباشر أو استخدم زر «نسخ» لحفظ الرابط الكامل فوراً. إذا طُلب منك تسجيل الدخول في GitHub للوصول إلى ملف Artifact، فتأكد من تسجيل الدخول بالحساب المخول أو انقل الحزمة النهائية إلى Releases لتوفير رابط تنزيل عام مباشر.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    NoOr-AI-IsLam v10.7.0 • صفحة تحميل ثابتة للنشر عبر GitHub Pages • الشيخ إبراهيم الإسكندراني
+  </footer>
+
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">إرشادات هذه الحزمة</h3>
+      <p id="modalText"></p>
+      <button type="button" class="modal-close" id="closeModalBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DOWNLOAD_ITEMS = [
+      {
+        id: "16519840400",
+        category: "mobile",
+        title: "أندرويد • حزمة 01",
+        code: "ART-16519840400",
+        desc: "حزمة البناء الأولى للإصدار v10.7.0 لنسخة التطبيق المخصصة للتحميل والاختبار.",
+        url: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519840400",
+        guide: "بعد فتح رابط الـ Artifact، قم بتنزيل الملف المضغوط وفك الضغط عنه ثم اتبع تعليمات تثبيت حزمة التطبيق على جهازك."
+      },
+      {
+        id: "16519625420",
+        category: "mobile",
+        title: "آيفون / iOS • حزمة 02",
+        code: "ART-16519625420",
+        desc: "حزمة البناء الثانية للإصدار v10.7.0 ضمن مخرجات التشغيل المرفوعة على المستودع.",
+        url: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519625420",
+        guide: "تأكد من مطابقة الملف الموجود داخل الـ Artifact لنظام التشغيل المستهدف قبل بدء التثبيت أو المعاينة."
+      },
+      {
+        id: "16519900137",
+        category: "desktop",
+        title: "ويندوز • حزمة 03",
+        code: "ART-16519900137",
+        desc: "حزمة البناء الثالثة للإصدار v10.7.0 المجهزة ضمن سلسلة مخرجات البناء.",
+        url: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519900137",
+        guide: "بعد تنزيل الملف، افحص محتواه وتأكد من سلامة الملفات قبل تشغيل النسخة على جهازك."
+      },
+      {
+        id: "16518214709",
+        category: "desktop",
+        title: "ماك • حزمة 04",
+        code: "ART-16518214709",
+        desc: "حزمة البناء الرابعة للإصدار v10.7.0 المتاحة عبر رابط التجميع المباشر.",
+        url: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518214709",
+        guide: "في حال ظهور تنبيه أمان من النظام عند فتح ملف خارجي، راجع إعدادات الأمان والخصوصية وسمح بالفتح بعد التحقق."
+      },
+      {
+        id: "16518019977",
+        category: "desktop",
+        title: "توزيع إضافي • حزمة 05",
+        code: "ART-16518019977",
+        desc: "حزمة البناء الخامسة للإصدار v10.7.0 ضمن قائمة الروابط الخمسة المعتمدة.",
+        url: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518019977",
+        guide: "يمكنك نسخ هذا الرابط ومشاركته مع فريق الاختبار أو الاحتفاظ به ضمن سجل إصدارات v10.7.0."
+      }
+    ];
+
+    const gridEl = document.getElementById("downloads");
+    const toastEl = document.getElementById("toast");
+    const modalEl = document.getElementById("guideModal");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalTextEl = document.getElementById("modalText");
+    let toastTimer = null;
+
+    function notify(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyUrl(url, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => notify(`تم نسخ رابط ${label}`)).catch(() => fallbackCopy(url, label));
+      } else {
+        fallbackCopy(url, label);
+      }
+    }
+
+    function fallbackCopy(url, label) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      notify(`تم نسخ رابط ${label}`);
+    }
+
+    function openGuide(item) {
+      modalTitleEl.textContent = `إرشادات — ${item.title}`;
+      modalTextEl.textContent = item.guide;
+      modalEl.classList.add("open");
+    }
+
+    function renderCards(filterType) {
+      gridEl.innerHTML = "";
+      const list = filterType === "all"
+        ? DOWNLOAD_ITEMS
+        : DOWNLOAD_ITEMS.filter((item) => item.category === filterType);
+
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "dl-card";
+
+        const topBlock = document.createElement("div");
+
+        const headRow = document.createElement("div");
+        headRow.className = "dl-card-head";
+
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "dl-title-wrap";
+
+        const miniIcon = document.createElement("div");
+        miniIcon.className = "dl-mini-icon";
+        miniIcon.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        `;
+
+        const h3 = document.createElement("h3");
+        h3.className = "dl-platform-title";
+        h3.textContent = item.title;
+
+        titleWrap.appendChild(miniIcon);
+        titleWrap.appendChild(h3);
+
+        const codeBadge = document.createElement("span");
+        codeBadge.className = "dl-code-tag";
+        codeBadge.textContent = item.code;
+
+        headRow.appendChild(titleWrap);
+        headRow.appendChild(codeBadge);
+
+        const desc = document.createElement("p");
+        desc.className = "dl-card-desc";
+        desc.textContent = item.desc;
+
+        const urlBox = document.createElement("div");
+        urlBox.className = "dl-url-box";
+        urlBox.title = item.url;
+        urlBox.textContent = item.url;
+
+        topBlock.appendChild(headRow);
+        topBlock.appendChild(desc);
+        topBlock.appendChild(urlBox);
+
+        const bottomBlock = document.createElement("div");
+        bottomBlock.style.display = "flex";
+        bottomBlock.style.flexDirection = "column";
+        bottomBlock.style.gap = "8px";
+
+        const actionRow = document.createElement("div");
+        actionRow.className = "dl-action-row";
+
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "btn-primary-dl";
+        dlBtn.href = item.url;
+        dlBtn.target = "_blank";
+        dlBtn.rel = "noopener noreferrer";
+        dlBtn.textContent = "تحميل الآن";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-mini";
+        copyBtn.textContent = "نسخ";
+        copyBtn.addEventListener("click", () => copyUrl(item.url, item.title));
+
+        actionRow.appendChild(dlBtn);
+        actionRow.appendChild(copyBtn);
+
+        const guideBtn = document.createElement("button");
+        guideBtn.type = "button";
+        guideBtn.className = "btn-guide-full";
+        guideBtn.textContent = "إرشادات";
+        guideBtn.addEventListener("click", () => openGuide(item));
+
+        bottomBlock.appendChild(actionRow);
+        bottomBlock.appendChild(guideBtn);
+
+        card.appendChild(topBlock);
+        card.appendChild(bottomBlock);
+        gridEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-chip");
+      if (!btn) return;
+      document.querySelectorAll(".tab-chip").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards(btn.dataset.filter);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modalEl.classList.remove("open");
+    });
+
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) {
+        modalEl.classList.remove("open");
+      }
+    });
+
+    renderCards("all");
+  </script>
+</body>
+</html>
