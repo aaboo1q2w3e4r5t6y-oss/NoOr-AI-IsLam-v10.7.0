@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نور الإسلام • v10.7.0 — التحميل الرسمي</title>
 
-  <link id="dynamicFavicon" rel="icon" href="icon_3.ico" />
-  <link id="dynamicShortcutIcon" rel="shortcut icon" href="icon_3.ico" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon_3.ico" />
+  <link id="dynamicFavicon" rel="icon" href="icon.jpg" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" href="icon.jpg" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -228,8 +228,8 @@
 
     .logo-wrapper {
       position: relative;
-      width: 124px;
-      height: 124px;
+      width: 140px;
+      height: 140px;
       margin: 0 auto 16px;
       display: grid;
       place-items: center;
@@ -251,12 +251,12 @@
     .logo-img {
       position: relative;
       z-index: 2;
-      width: 116px;
-      height: 116px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid rgba(255, 224, 154, 0.78);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(231, 190, 114, 0.28);
+      border: 3px solid rgba(255, 224, 154, 0.85);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(231, 190, 114, 0.32);
       background: #0b1c26;
       transition: transform 0.35s ease;
     }
@@ -437,12 +437,12 @@
     }
 
     .mini-icon {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(231, 190, 114, 0.65);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(231, 190, 114, 0.72);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 8px rgba(231, 190, 114, 0.2);
       background: #0b1c26;
       flex-shrink: 0;
     }
@@ -731,8 +731,8 @@
       <div class="logo-wrapper">
         <div class="logo-halo" aria-hidden="true"></div>
         <img
-          src="icon_3.ico"
-          alt="أيقونة نور الإسلام"
+          src=""
+          alt=""
           class="logo-img app-icon-target"
           id="mainLogo"
         />
@@ -762,7 +762,7 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="أيقونة أندرويد" class="mini-icon app-icon-target" />
+              <img src="" alt="" class="mini-icon app-icon-target" />
               <h2 class="platform-name">أندرويد <span class="en-sub">(Android)</span></h2>
             </div>
           </div>
@@ -785,7 +785,7 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="أيقونة آيفون" class="mini-icon app-icon-target" />
+              <img src="" alt="" class="mini-icon app-icon-target" />
               <h2 class="platform-name">آيفون / <span class="en-sub">iOS</span></h2>
             </div>
           </div>
@@ -808,7 +808,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="أيقونة ويندوز" class="mini-icon app-icon-target" />
+              <img src="" alt="" class="mini-icon app-icon-target" />
               <h2 class="platform-name">ويندوز <span class="en-sub">(Windows)</span></h2>
             </div>
           </div>
@@ -831,7 +831,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="أيقونة ماك" class="mini-icon app-icon-target" />
+              <img src="" alt="" class="mini-icon app-icon-target" />
               <h2 class="platform-name">ماك <span class="en-sub">(macOS)</span></h2>
             </div>
           </div>
@@ -854,7 +854,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="أيقونة لينكس" class="mini-icon app-icon-target" />
+              <img src="" alt="" class="mini-icon app-icon-target" />
               <h2 class="platform-name">لينكس <span class="en-sub">(Linux)</span></h2>
             </div>
           </div>
@@ -904,36 +904,68 @@
       linux: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-10.7.0-linux-x86_64.AppImage"
     };
 
+    // أيقونة مدمجة تلقائياً داخل الكود كبديل فوري إذا لم يُعثر على ملف صورة خارجي في المستودع
+    const EMBEDDED_FALLBACK_ICON =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#143c4b"/>
+              <stop offset="70%" stop-color="#091a22"/>
+              <stop offset="100%" stop-color="#050d12"/>
+            </radialGradient>
+            <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe29e"/>
+              <stop offset="50%" stop-color="#d8a64c"/>
+              <stop offset="100%" stop-color="#fff0c4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="114" fill="url(#bgGrad)" stroke="url(#goldRing)" stroke-width="8"/>
+          <circle cx="120" cy="120" r="98" fill="none" stroke="rgba(255,224,154,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M120 44 A44 44 0 1 0 156 112 A36 36 0 1 1 120 44 Z" fill="url(#goldRing)"/>
+          <path d="M74 166 Q120 112 166 166 L166 178 L74 178 Z" fill="url(#goldRing)"/>
+          <rect x="115" y="96" width="10" height="22" rx="3" fill="#ffe09a"/>
+        </svg>
+      `);
+
     const ICON_CANDIDATES = [
-      "icon_3.ico",
       "icon.jpg",
-      "icon_2.ico",
+      "icon_3.ico",
+      "icon.png",
       "icon.ico",
-      "icon.png"
+      "icon_2.ico",
+      EMBEDDED_FALLBACK_ICON
     ];
+
+    function applyIconSource(src) {
+      document.querySelectorAll(".app-icon-target").forEach((img) => {
+        img.src = src;
+        img.alt = "";
+      });
+      ["dynamicFavicon", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = src;
+      });
+    }
+
+    // تطبيق الأيقونة المدمجة فوراً أولاً ثم البحث عن أي ملف صورة خارجي مرفوع بجوار الصفحة
+    applyIconSource(EMBEDDED_FALLBACK_ICON);
 
     function resolveAppIcon() {
       let idx = 0;
       const probe = new Image();
 
-      function applySrc(src) {
-        document.querySelectorAll(".app-icon-target").forEach((img) => {
-          img.src = src;
-        });
-        ["dynamicFavicon", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.href = src;
-        });
-      }
-
       probe.onload = () => {
-        applySrc(ICON_CANDIDATES[idx]);
+        applyIconSource(ICON_CANDIDATES[idx]);
       };
 
       probe.onerror = () => {
         idx += 1;
-        if (idx < ICON_CANDIDATES.length) {
+        if (idx < ICON_CANDIDATES.length - 1) {
           probe.src = ICON_CANDIDATES[idx];
+        } else {
+          applyIconSource(EMBEDDED_FALLBACK_ICON);
         }
       };
 
