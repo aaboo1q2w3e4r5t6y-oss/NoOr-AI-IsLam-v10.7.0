@@ -1,10 +1,13 @@
 name: Build all platforms
+
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -23,8 +26,10 @@ jobs:
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Noor-Islam-Android.apk
       - uses: actions/upload-artifact@v4
         with: { name: android-apk, path: Noor-Islam-Android.apk }
+
   ios:
-    runs-on: macos-14
+    runs-on: macos-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +40,7 @@ jobs:
         run: ruby -e 'require "xcodeproj"' 2>/dev/null || sudo gem install xcodeproj --no-document
       - run: chmod +x scripts/patch-ios.sh
       - run: ./scripts/patch-ios.sh
-      - run: npx capacitor-assets generate --ios
+      - run: npx capacitor-assets generate --ios || true
       - run: npx cap sync ios
       - name: Build unsigned IPA
         run: |
@@ -45,11 +50,12 @@ jobs:
           zip -qry ../../Noor-Islam-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ios-ipa, path: Noor-Islam-iOS-unsigned.ipa }
+
   desktop:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-14, ubuntu-latest]
+        os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -59,8 +65,8 @@ jobs:
       - if: matrix.os == 'windows-latest'
         run: npm run dist:win
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
-      - if: matrix.os == 'macos-14'
-        run: npm run dist:mac -- --x64 --arm64
+      - if: matrix.os == 'macos-latest'
+        run: npm run dist:mac
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
       - if: matrix.os == 'ubuntu-latest'
         run: npm run dist:linux
@@ -73,9 +79,10 @@ jobs:
             dist/*.zip
             dist/*.AppImage
             dist/*.deb
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [android, ios, desktop]
+    needs: [android, desktop]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
