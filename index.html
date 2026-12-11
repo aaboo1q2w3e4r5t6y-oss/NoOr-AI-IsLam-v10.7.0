@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نور الإسلام • v10.7.0 — التحميل الرسمي</title>
 
-  <link rel="icon" type="image/x-icon" href="icon_3.ico" />
-  <link rel="shortcut icon" href="icon_3.ico" />
-  <link rel="apple-touch-icon" href="icon_3.ico" />
+  <link id="dynamicFavicon" rel="icon" href="icon_3.ico" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" href="icon_3.ico" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon_3.ico" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
   <style>
     :root {
       --bg-dark: #050b0e;
-      --bg-card: rgba(10, 20, 26, 0.9);
+      --bg-card: rgba(10, 20, 26, 0.92);
       --bg-card-elevated: rgba(14, 27, 35, 0.96);
       --gold: #e7be72;
       --gold-bright: #ffe09a;
@@ -25,7 +25,7 @@
       --emerald-glow: rgba(16, 163, 111, 0.36);
       --text-main: #f4f8fa;
       --text-muted: #9db1ba;
-      --border-gold: rgba(231, 190, 114, 0.2);
+      --border-gold: rgba(231, 190, 114, 0.22);
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -84,7 +84,6 @@
       padding: 18px 18px 0;
     }
 
-    /* الشريط العلوي */
     .topbar {
       display: flex;
       align-items: center;
@@ -203,7 +202,6 @@
       background: rgba(231, 190, 114, 0.08);
     }
 
-    /* البطاقة الرئيسية */
     .hero-card {
       position: relative;
       background: linear-gradient(165deg, rgba(13, 26, 34, 0.95), rgba(7, 15, 20, 0.95));
@@ -230,8 +228,8 @@
 
     .logo-wrapper {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 124px;
+      height: 124px;
       margin: 0 auto 16px;
       display: grid;
       place-items: center;
@@ -241,7 +239,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent, rgba(255, 224, 154, 0.75), transparent, rgba(23, 199, 137, 0.45), transparent);
+      background: conic-gradient(from 0deg, transparent, rgba(255, 224, 154, 0.78), transparent, rgba(23, 199, 137, 0.45), transparent);
       animation: spinHalo 9s linear infinite;
       filter: blur(2px);
     }
@@ -253,11 +251,11 @@
     .logo-img {
       position: relative;
       z-index: 2;
-      width: 110px;
-      height: 110px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 224, 154, 0.72);
+      border: 2.5px solid rgba(255, 224, 154, 0.78);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(231, 190, 114, 0.28);
       background: #0b1c26;
       transition: transform 0.35s ease;
@@ -348,7 +346,6 @@
       box-shadow: 0 8px 24px rgba(231, 190, 114, 0.34);
     }
 
-    /* شبكة بطاقات التحميل */
     .downloads-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -436,15 +433,17 @@
     .platform-title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
     .mini-icon {
-      width: 28px;
-      height: 28px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(231, 190, 114, 0.55);
+      border: 1.5px solid rgba(231, 190, 114, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      background: #0b1c26;
       flex-shrink: 0;
     }
 
@@ -565,7 +564,6 @@
       background: rgba(231, 190, 114, 0.06);
     }
 
-    /* قسم الإرشادات العامة */
     .info-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
@@ -587,7 +585,6 @@
       line-height: 1.75;
     }
 
-    /* نافذة الإرشادات */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -735,8 +732,8 @@
         <div class="logo-halo" aria-hidden="true"></div>
         <img
           src="icon_3.ico"
-          alt="شعار نور الإسلام"
-          class="logo-img"
+          alt="أيقونة نور الإسلام"
+          class="logo-img app-icon-target"
           id="mainLogo"
         />
       </div>
@@ -765,7 +762,7 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <img src="icon_3.ico" alt="أيقونة أندرويد" class="mini-icon app-icon-target" />
               <h2 class="platform-name">أندرويد <span class="en-sub">(Android)</span></h2>
             </div>
           </div>
@@ -788,7 +785,7 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <img src="icon_3.ico" alt="أيقونة آيفون" class="mini-icon app-icon-target" />
               <h2 class="platform-name">آيفون / <span class="en-sub">iOS</span></h2>
             </div>
           </div>
@@ -811,7 +808,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <img src="icon_3.ico" alt="أيقونة ويندوز" class="mini-icon app-icon-target" />
               <h2 class="platform-name">ويندوز <span class="en-sub">(Windows)</span></h2>
             </div>
           </div>
@@ -834,7 +831,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <img src="icon_3.ico" alt="أيقونة ماك" class="mini-icon app-icon-target" />
               <h2 class="platform-name">ماك <span class="en-sub">(macOS)</span></h2>
             </div>
           </div>
@@ -857,7 +854,7 @@
           <div class="card-top">
             <span class="card-badge">سطح المكتب</span>
             <div class="platform-title-wrap">
-              <img src="icon_3.ico" alt="" class="mini-icon" />
+              <img src="icon_3.ico" alt="أيقونة لينكس" class="mini-icon app-icon-target" />
               <h2 class="platform-name">لينكس <span class="en-sub">(Linux)</span></h2>
             </div>
           </div>
@@ -883,7 +880,6 @@
     </section>
   </div>
 
-  <!-- نافذة الإرشادات -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -901,52 +897,90 @@
 
   <script>
     const DOWNLOAD_LINKS = {
-      android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519840400",
-      ios: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519625420",
-      windows: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16519900137",
-      macos: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518214709",
-      linux: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/actions/runs/48776144860/artifacts/16518019977"
+      android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-Android.apk",
+      ios: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-iOS-unsigned.ipa",
+      windows: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-Setup-10.7.0.exe",
+      macos: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-10.7.0-mac-arm64.dmg",
+      linux: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-10.7.0-linux-x86_64.AppImage"
     };
+
+    const ICON_CANDIDATES = [
+      "icon_3.ico",
+      "icon.jpg",
+      "icon_2.ico",
+      "icon.ico",
+      "icon.png"
+    ];
+
+    function resolveAppIcon() {
+      let idx = 0;
+      const probe = new Image();
+
+      function applySrc(src) {
+        document.querySelectorAll(".app-icon-target").forEach((img) => {
+          img.src = src;
+        });
+        ["dynamicFavicon", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = src;
+        });
+      }
+
+      probe.onload = () => {
+        applySrc(ICON_CANDIDATES[idx]);
+      };
+
+      probe.onerror = () => {
+        idx += 1;
+        if (idx < ICON_CANDIDATES.length) {
+          probe.src = ICON_CANDIDATES[idx];
+        }
+      };
+
+      probe.src = ICON_CANDIDATES[0];
+    }
+
+    resolveAppIcon();
 
     const PLATFORM_GUIDES = {
       android: {
         title: "إرشادات نسخة أندرويد (Android)",
         steps: [
-          "اضغط على زر «تحميل الآن» لفتح رابط التحميل مباشرة.",
-          "بعد تنزيل الملف، افتحه من مجلد التنزيلات أو شريط الإشعارات.",
-          "اسمح بالتثبيت إذا طلب النظام ذلك ثم افتح التطبيق."
+          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف التطبيق مباشرة.",
+          "بعد اكتمال التنزيل، افتح ملف APK من مجلد التنزيلات أو شريط الإشعارات.",
+          "اسمح بالتثبيت من المتصفح إذا طلب النظام ذلك ثم افتح التطبيق."
         ]
       },
       ios: {
         title: "إرشادات نسخة آيفون (iOS)",
         steps: [
-          "اضغط على زر «تحميل الآن» لفتح رابط التحميل مباشرة.",
-          "اتبع خطوات التثبيت المناسبة لجهاز iOS بعد تنزيل الملف.",
-          "فعّل الثقة بالمطور من الإعدادات إذا لزم الأمر ثم افتح التطبيق."
+          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف IPA مباشرة.",
+          "استخدم أداة التثبيت المناسبة على جهاز iOS لتثبيت حزمة IPA غير الموقعة.",
+          "فعّل الثقة بملف التعريف أو المطور من الإعدادات ثم افتح التطبيق."
         ]
       },
       windows: {
         title: "إرشادات نسخة ويندوز (Windows)",
         steps: [
-          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف النسخة.",
-          "شغّل الملف بعد اكتمال التنزيل واتبع التعليمات الظاهرة.",
+          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف التثبيت EXE.",
+          "شغّل الملف بعد اكتمال التنزيل واتبع خطوات التثبيت على الشاشة.",
           "إذا ظهرت رسالة حماية من ويندوز، اختر «معلومات إضافية» ثم «تشغيل على أي حال»."
         ]
       },
       macos: {
         title: "إرشادات نسخة ماك (macOS)",
         steps: [
-          "اضغط على زر «تحميل الآن» لتنزيل ملف النسخة.",
-          "فك الضغط أو افتح الملف على جهاز ماك ثم انقله إلى مجلد التطبيقات إذا لزم الأمر.",
-          "شغّل التطبيق واستمتع بالاستخدام."
+          "اضغط على زر «تحميل الآن» لتنزيل ملف DMG الخاص بنظام ماك.",
+          "افتح ملف DMG واسحب التطبيق إلى مجلد التطبيقات (Applications).",
+          "شغّل التطبيق من مجلد التطبيقات واستمتع بالاستخدام."
         ]
       },
       linux: {
         title: "إرشادات نسخة لينكس (Linux)",
         steps: [
-          "اضغط على زر «تحميل الآن» لتنزيل ملف النسخة.",
-          "استخرج الملف أو امنحه صلاحية التشغيل حسب نوع الحزمة في نظام لينكس.",
-          "شغّل التطبيق مباشرة من مدير الملفات أو الطرفية."
+          "اضغط على زر «تحميل الآن» لتنزيل ملف AppImage الخاص بنظام لينكس.",
+          "امنح الملف صلاحية التنفيذ (chmod +x) من الطرفية أو من خصائص الملف.",
+          "شغّل الملف مباشرة لتشغيل التطبيق."
         ]
       }
     };
@@ -962,7 +996,6 @@
       }, 2500);
     }
 
-    // عداد السبحة
     const TASBEEH_STORAGE_KEY = "noor_islam_v1070_tasbeeh";
     const tasbeehCountEl = document.getElementById("tasbeehCount");
     const tasbeehBtn = document.getElementById("tasbeehBtn");
@@ -988,7 +1021,6 @@
       showToast("تم تصفير عداد التسبيح");
     });
 
-    // الفلاتر
     const filterButtons = document.querySelectorAll(".filter-btn");
     const platformCards = document.querySelectorAll(".platform-card");
 
@@ -1005,7 +1037,6 @@
       });
     });
 
-    // تحميل فوري مباشر عند الضغط على تحميل الآن
     function triggerDirectDownload(platformKey) {
       const url = DOWNLOAD_LINKS[platformKey];
       if (!url) return;
@@ -1017,7 +1048,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast("جاري فتح التحميل...");
+      showToast("جاري بدء التحميل المباشر...");
     }
 
     document.querySelectorAll("[data-download]").forEach((btn) => {
@@ -1027,7 +1058,6 @@
       });
     });
 
-    // نسخ الرابط في الحافظة دون إظهاره في الصفحة
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const url = DOWNLOAD_LINKS[btn.dataset.copy] || "";
@@ -1058,7 +1088,6 @@
       });
     });
 
-    // نافذة الإرشادات
     const modal = document.getElementById("guideModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalSteps = document.getElementById("modalSteps");
@@ -1092,7 +1121,6 @@
       if (e.key === "Escape") closeGuideModal();
     });
 
-    // إضاءة تتبع المؤشر
     platformCards.forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -1103,7 +1131,6 @@
       });
     });
 
-    // جسيمات ذهبية ونجوم هادئة في الخلفية + شرارات عند الضغط
     const canvas = document.getElementById("particles-canvas");
     const ctx = canvas.getContext("2d");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
