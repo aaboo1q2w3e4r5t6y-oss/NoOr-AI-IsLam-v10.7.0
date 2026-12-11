@@ -10643,5 +10643,101 @@ body.noor-track-off #noor-pg .pg-ay.on{background:transparent!important;box-shad
   updateDur(true);
 })();
 </script>
+<script>
+(function () {
+  const CURRENT_VERSION = "10.8.2";
+  const VERSION_URL = "./version.json?t=" + Date.now();
+
+  function compareVersions(a, b) {
+    const pa = String(a).split(".").map(Number);
+    const pb = String(b).split(".").map(Number);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const na = pa[i] || 0;
+      const nb = pb[i] || 0;
+      if (na > nb) return 1;
+      if (na < nb) return -1;
+    }
+    return 0;
+  }
+
+  function showUpdateModal(data) {
+    if (document.getElementById("noor-update-overlay")) return;
+
+    const overlay = document.createElement("div");
+    overlay.id = "noor-update-overlay";
+    overlay.style.cssText =
+      "position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;font-family:system-ui,-apple-system,sans-serif;";
+
+    const box = document.createElement("div");
+    box.style.cssText =
+      "background:#ffffff;color:#111827;max-width:380px;width:100%;border-radius:16px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,0.3);text-align:center;";
+
+    const titleEl = document.createElement("h3");
+    titleEl.textContent = data.title || "حدّث التطبيق الآن";
+    titleEl.style.cssText = "margin:0 0 10px;font-size:20px;font-weight:700;";
+
+    const msgEl = document.createElement("p");
+    msgEl.textContent =
+      data.message ||
+      `يتوفر إصدار جديد (${data.latestVersion}). اضغط تحديث التطبيق الآن.`;
+    msgEl.style.cssText = "margin:0 0 18px;font-size:14px;line-height:1.6;color:#374151;";
+
+    const updateBtn = document.createElement("button");
+    updateBtn.textContent = "تحديث التطبيق";
+    updateBtn.style.cssText =
+      "width:100%;padding:12px 16px;border:0;border-radius:10px;background:#0f766e;color:#ffffff;font-size:15px;font-weight:700;cursor:pointer;";
+
+    updateBtn.onclick = async function () {
+      updateBtn.disabled = true;
+      updateBtn.textContent = "جاري التحديث...";
+
+      const isNativeApp =
+        window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === "function" &&
+        window.Capacitor.isNativePlatform();
+
+      if (isNativeApp && data.apkUrl) {
+        window.open(data.apkUrl, "_blank");
+        updateBtn.disabled = false;
+        updateBtn.textContent = "تحديث التطبيق";
+        return;
+      }
+
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const reg of regs) {
+          await reg.update();
+          if (reg.waiting) {
+            reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
+        }
+      }
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      window.location.reload(true);
+    };
+
+    box.appendChild(titleEl);
+    box.appendChild(msgEl);
+    box.appendChild(updateBtn);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+  }
+
+  window.addEventListener("load", function () {
+    fetch(VERSION_URL, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.latestVersion && compareVersions(data.latestVersion, CURRENT_VERSION) > 0) {
+          showUpdateModal(data);
+        }
+      })
+      .catch(() => {});
+  });
+})();
+</script>
 </body>
 </html>
