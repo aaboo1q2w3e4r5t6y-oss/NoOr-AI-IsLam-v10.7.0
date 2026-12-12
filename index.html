@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نور الإسلام • v10.7.0 — التحميل الرسمي</title>
+  <title>نور الإسلام • v10.8.2 — التحميل الرسمي</title>
 
-  <link id="dynamicFavicon" rel="icon" href="icon.jpg" />
-  <link id="dynamicShortcutIcon" rel="shortcut icon" href="icon.jpg" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon.jpg" />
+  <link rel="icon" href="icon.jpg?v=10.8.2" />
+  <link rel="shortcut icon" href="icon.jpg?v=10.8.2" />
+  <link rel="apple-touch-icon" href="icon.jpg?v=10.8.2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,7 @@
       --radius-md: 12px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -228,9 +228,9 @@
 
     .logo-wrapper {
       position: relative;
-      width: 140px;
-      height: 140px;
-      margin: 0 auto 16px;
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 18px;
       display: grid;
       place-items: center;
     }
@@ -239,7 +239,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent, rgba(255, 224, 154, 0.78), transparent, rgba(23, 199, 137, 0.45), transparent);
+      background: conic-gradient(from 0deg, transparent, rgba(255, 224, 154, 0.85), transparent, rgba(23, 199, 137, 0.5), transparent);
       animation: spinHalo 9s linear infinite;
       filter: blur(2px);
     }
@@ -251,18 +251,18 @@
     .logo-img {
       position: relative;
       z-index: 2;
-      width: 130px;
-      height: 130px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(255, 224, 154, 0.85);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(231, 190, 114, 0.32);
+      border: 3px solid rgba(255, 224, 154, 0.9);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), 0 0 32px rgba(231, 190, 114, 0.35);
       background: #0b1c26;
       transition: transform 0.35s ease;
     }
 
     .logo-wrapper:hover .logo-img {
-      transform: scale(1.06) rotate(2deg);
+      transform: scale(1.05) rotate(2deg);
     }
 
     .badge-version {
@@ -348,15 +348,10 @@
 
     .downloads-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(280px, 460px);
+      justify-content: center;
       gap: 18px;
       margin-bottom: 24px;
-    }
-
-    @media (max-width: 920px) {
-      .downloads-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 620px) {
@@ -712,7 +707,7 @@
       <div class="brand-pill">
         <span class="status-dot" aria-hidden="true"></span>
         <span>نور الإسلام</span>
-        <span class="version-tag">• v10.7.0</span>
+        <span class="version-tag">• v10.8.2</span>
       </div>
 
       <div class="nav-actions">
@@ -731,27 +726,26 @@
       <div class="logo-wrapper">
         <div class="logo-halo" aria-hidden="true"></div>
         <img
-          src=""
-          alt=""
-          class="logo-img app-icon-target"
+          src="icon.jpg?v=10.8.2"
+          alt="شعار نور الإسلام"
+          class="logo-img"
           id="mainLogo"
         />
       </div>
 
       <div class="badge-version">
-        <span>الإصدار الرسمي v10.7.0</span>
+        <span>الإصدار الرسمي v10.8.2</span>
       </div>
 
       <h1 class="hero-title">نور الإسلام</h1>
       <p class="dedication-line">إهداء وتوثيق صوتي: الشيخ إبراهيم الإسكندراني</p>
       <p class="hero-subtitle">
-        اختر نسختك للتحميل الفوري المباشر، أو اضغط على زر النسخ لحفظ رابط التحميل أو الإرشادات لمعرفة خطوات التشغيل.
+        نسخة أندرويد الرسمية للإصدار v10.8.2 متاحة للتحميل الفوري المباشر، أو اضغط على زر النسخ لحفظ رابط التحميل أو الإرشادات لمعرفة خطوات التشغيل.
       </p>
 
       <div class="filter-bar" role="tablist" aria-label="تصفية حسب الأجهزة">
-        <button type="button" class="filter-btn active" data-filter="all">الكل (5)</button>
-        <button type="button" class="filter-btn" data-filter="mobile">الهواتف (2)</button>
-        <button type="button" class="filter-btn" data-filter="desktop">سطح المكتب (3)</button>
+        <button type="button" class="filter-btn active" data-filter="all">الكل (1)</button>
+        <button type="button" class="filter-btn" data-filter="mobile">الهواتف (1)</button>
       </div>
     </section>
 
@@ -762,12 +756,12 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="" alt="" class="mini-icon app-icon-target" />
+              <img src="icon.jpg?v=10.8.2" alt="أيقونة أندرويد" class="mini-icon" />
               <h2 class="platform-name">أندرويد <span class="en-sub">(Android)</span></h2>
             </div>
           </div>
           <p class="card-desc">
-            نسخة التطبيق المخصصة لهواتف وأجهزة أندرويد للتحميل والتجربة المباشرة.
+            نسخة التطبيق المخصصة لهواتف وأجهزة أندرويد للإصدار v10.8.2 للتحميل والتجربة المباشرة.
           </p>
         </div>
         <div>
@@ -778,104 +772,12 @@
           <button type="button" class="guide-btn" data-guide="android">إرشادات</button>
         </div>
       </article>
-
-      <!-- 2. آيفون / iOS -->
-      <article class="platform-card" data-category="mobile" data-platform="ios">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">نسخة الهواتف</span>
-            <div class="platform-title-wrap">
-              <img src="" alt="" class="mini-icon app-icon-target" />
-              <h2 class="platform-name">آيفون / <span class="en-sub">iOS</span></h2>
-            </div>
-          </div>
-          <p class="card-desc">
-            نسخة الإصدار v10.7.0 المخصصة لأجهزة iOS والآيفون للتحميل المباشر.
-          </p>
-        </div>
-        <div>
-          <div class="card-actions">
-            <button type="button" class="copy-btn" data-copy="ios">نسخ</button>
-            <button type="button" class="download-btn" data-download="ios">تحميل الآن</button>
-          </div>
-          <button type="button" class="guide-btn" data-guide="ios">إرشادات</button>
-        </div>
-      </article>
-
-      <!-- 3. ويندوز -->
-      <article class="platform-card" data-category="desktop" data-platform="windows">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">سطح المكتب</span>
-            <div class="platform-title-wrap">
-              <img src="" alt="" class="mini-icon app-icon-target" />
-              <h2 class="platform-name">ويندوز <span class="en-sub">(Windows)</span></h2>
-            </div>
-          </div>
-          <p class="card-desc">
-            نسخة الإصدار v10.7.0 المخصصة لأجهزة سطح المكتب بنظام ويندوز.
-          </p>
-        </div>
-        <div>
-          <div class="card-actions">
-            <button type="button" class="copy-btn" data-copy="windows">نسخ</button>
-            <button type="button" class="download-btn" data-download="windows">تحميل الآن</button>
-          </div>
-          <button type="button" class="guide-btn" data-guide="windows">إرشادات</button>
-        </div>
-      </article>
-
-      <!-- 4. ماك -->
-      <article class="platform-card" data-category="desktop" data-platform="macos">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">سطح المكتب</span>
-            <div class="platform-title-wrap">
-              <img src="" alt="" class="mini-icon app-icon-target" />
-              <h2 class="platform-name">ماك <span class="en-sub">(macOS)</span></h2>
-            </div>
-          </div>
-          <p class="card-desc">
-            نسخة الإصدار v10.7.0 المتاحة للتحميل المباشر لأجهزة ماك.
-          </p>
-        </div>
-        <div>
-          <div class="card-actions">
-            <button type="button" class="copy-btn" data-copy="macos">نسخ</button>
-            <button type="button" class="download-btn" data-download="macos">تحميل الآن</button>
-          </div>
-          <button type="button" class="guide-btn" data-guide="macos">إرشادات</button>
-        </div>
-      </article>
-
-      <!-- 5. لينكس -->
-      <article class="platform-card" data-category="desktop" data-platform="linux">
-        <div>
-          <div class="card-top">
-            <span class="card-badge">سطح المكتب</span>
-            <div class="platform-title-wrap">
-              <img src="" alt="" class="mini-icon app-icon-target" />
-              <h2 class="platform-name">لينكس <span class="en-sub">(Linux)</span></h2>
-            </div>
-          </div>
-          <p class="card-desc">
-            نسخة الإصدار v10.7.0 المخصصة لأنظمة لينكس للتحميل المباشر.
-          </p>
-        </div>
-        <div>
-          <div class="card-actions">
-            <button type="button" class="copy-btn" data-copy="linux">نسخ</button>
-            <button type="button" class="download-btn" data-download="linux">تحميل الآن</button>
-          </div>
-          <button type="button" class="guide-btn" data-guide="linux">إرشادات</button>
-        </div>
-      </article>
     </main>
 
     <section class="info-panel" id="setupGuide">
       <h2>إرشادات سريعة للتحميل والتشغيل</h2>
       <p>
-        عند الضغط على «تحميل الآن» يبدأ الانتقال المباشر لتحميل الملف المحدد دون عرض روابط مكشوفة في الصفحة، ويمكنك استخدام زر «نسخ» لنسخ رابط التحميل في الحافظة وقت الحاجة.
+        عند الضغط على «تحميل الآن» يبدأ الانتقال المباشر لتحميل ملف أندرويد للإصدار v10.8.2 دون عرض روابط مكشوفة في الصفحة، ويمكنك استخدام زر «نسخ» لنسخ رابط التحميل في الحافظة وقت الحاجة.
       </p>
     </section>
   </div>
@@ -897,82 +799,8 @@
 
   <script>
     const DOWNLOAD_LINKS = {
-      android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-Android.apk",
-      ios: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-iOS-unsigned.ipa",
-      windows: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-Setup-10.7.0.exe",
-      macos: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-10.7.0-mac-arm64.dmg",
-      linux: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.7.0/Noor-Islam-10.7.0-linux-x86_64.AppImage"
+      android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.8.2/Noor-Islam-Android.apk"
     };
-
-    // أيقونة مدمجة تلقائياً داخل الكود كبديل فوري إذا لم يُعثر على ملف صورة خارجي في المستودع
-    const EMBEDDED_FALLBACK_ICON =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-          <defs>
-            <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#143c4b"/>
-              <stop offset="70%" stop-color="#091a22"/>
-              <stop offset="100%" stop-color="#050d12"/>
-            </radialGradient>
-            <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffe29e"/>
-              <stop offset="50%" stop-color="#d8a64c"/>
-              <stop offset="100%" stop-color="#fff0c4"/>
-            </linearGradient>
-          </defs>
-          <circle cx="120" cy="120" r="114" fill="url(#bgGrad)" stroke="url(#goldRing)" stroke-width="8"/>
-          <circle cx="120" cy="120" r="98" fill="none" stroke="rgba(255,224,154,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M120 44 A44 44 0 1 0 156 112 A36 36 0 1 1 120 44 Z" fill="url(#goldRing)"/>
-          <path d="M74 166 Q120 112 166 166 L166 178 L74 178 Z" fill="url(#goldRing)"/>
-          <rect x="115" y="96" width="10" height="22" rx="3" fill="#ffe09a"/>
-        </svg>
-      `);
-
-    const ICON_CANDIDATES = [
-      "icon.jpg",
-      "icon_3.ico",
-      "icon.png",
-      "icon.ico",
-      "icon_2.ico",
-      EMBEDDED_FALLBACK_ICON
-    ];
-
-    function applyIconSource(src) {
-      document.querySelectorAll(".app-icon-target").forEach((img) => {
-        img.src = src;
-        img.alt = "";
-      });
-      ["dynamicFavicon", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.href = src;
-      });
-    }
-
-    // تطبيق الأيقونة المدمجة فوراً أولاً ثم البحث عن أي ملف صورة خارجي مرفوع بجوار الصفحة
-    applyIconSource(EMBEDDED_FALLBACK_ICON);
-
-    function resolveAppIcon() {
-      let idx = 0;
-      const probe = new Image();
-
-      probe.onload = () => {
-        applyIconSource(ICON_CANDIDATES[idx]);
-      };
-
-      probe.onerror = () => {
-        idx += 1;
-        if (idx < ICON_CANDIDATES.length - 1) {
-          probe.src = ICON_CANDIDATES[idx];
-        } else {
-          applyIconSource(EMBEDDED_FALLBACK_ICON);
-        }
-      };
-
-      probe.src = ICON_CANDIDATES[0];
-    }
-
-    resolveAppIcon();
 
     const PLATFORM_GUIDES = {
       android: {
@@ -981,38 +809,6 @@
           "اضغط على زر «تحميل الآن» لبدء تنزيل ملف التطبيق مباشرة.",
           "بعد اكتمال التنزيل، افتح ملف APK من مجلد التنزيلات أو شريط الإشعارات.",
           "اسمح بالتثبيت من المتصفح إذا طلب النظام ذلك ثم افتح التطبيق."
-        ]
-      },
-      ios: {
-        title: "إرشادات نسخة آيفون (iOS)",
-        steps: [
-          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف IPA مباشرة.",
-          "استخدم أداة التثبيت المناسبة على جهاز iOS لتثبيت حزمة IPA غير الموقعة.",
-          "فعّل الثقة بملف التعريف أو المطور من الإعدادات ثم افتح التطبيق."
-        ]
-      },
-      windows: {
-        title: "إرشادات نسخة ويندوز (Windows)",
-        steps: [
-          "اضغط على زر «تحميل الآن» لبدء تنزيل ملف التثبيت EXE.",
-          "شغّل الملف بعد اكتمال التنزيل واتبع خطوات التثبيت على الشاشة.",
-          "إذا ظهرت رسالة حماية من ويندوز، اختر «معلومات إضافية» ثم «تشغيل على أي حال»."
-        ]
-      },
-      macos: {
-        title: "إرشادات نسخة ماك (macOS)",
-        steps: [
-          "اضغط على زر «تحميل الآن» لتنزيل ملف DMG الخاص بنظام ماك.",
-          "افتح ملف DMG واسحب التطبيق إلى مجلد التطبيقات (Applications).",
-          "شغّل التطبيق من مجلد التطبيقات واستمتع بالاستخدام."
-        ]
-      },
-      linux: {
-        title: "إرشادات نسخة لينكس (Linux)",
-        steps: [
-          "اضغط على زر «تحميل الآن» لتنزيل ملف AppImage الخاص بنظام لينكس.",
-          "امنح الملف صلاحية التنفيذ (chmod +x) من الطرفية أو من خصائص الملف.",
-          "شغّل الملف مباشرة لتشغيل التطبيق."
         ]
       }
     };
@@ -1028,7 +824,7 @@
       }, 2500);
     }
 
-    const TASBEEH_STORAGE_KEY = "noor_islam_v1070_tasbeeh";
+    const TASBEEH_STORAGE_KEY = "noor_islam_v1082_tasbeeh";
     const tasbeehCountEl = document.getElementById("tasbeehCount");
     const tasbeehBtn = document.getElementById("tasbeehBtn");
     const resetTasbeehBtn = document.getElementById("resetTasbeehBtn");
