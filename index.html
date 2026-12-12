@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نور الإسلام • v10.8.2 — التحميل الرسمي</title>
 
-  <link rel="icon" href="icon.jpg?v=10.8.2" />
-  <link rel="shortcut icon" href="icon.jpg?v=10.8.2" />
-  <link rel="apple-touch-icon" href="icon.jpg?v=10.8.2" />
+  <link id="dynamicFavicon" rel="icon" href="icon-192.png?v=10.8.2" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" href="icon-192.png?v=10.8.2" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png?v=10.8.2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -726,9 +726,9 @@
       <div class="logo-wrapper">
         <div class="logo-halo" aria-hidden="true"></div>
         <img
-          src="icon.jpg?v=10.8.2"
+          src="icon-192.png?v=10.8.2"
           alt="شعار نور الإسلام"
-          class="logo-img"
+          class="logo-img app-icon-target"
           id="mainLogo"
         />
       </div>
@@ -756,7 +756,7 @@
           <div class="card-top">
             <span class="card-badge">نسخة الهواتف</span>
             <div class="platform-title-wrap">
-              <img src="icon.jpg?v=10.8.2" alt="أيقونة أندرويد" class="mini-icon" />
+              <img src="icon-192.png?v=10.8.2" alt="أيقونة أندرويد" class="mini-icon app-icon-target" />
               <h2 class="platform-name">أندرويد <span class="en-sub">(Android)</span></h2>
             </div>
           </div>
@@ -801,6 +801,45 @@
     const DOWNLOAD_LINKS = {
       android: "https://github.com/aaboo1q2w3e4r5t6y-oss/NoOr-AI-IsLam-v10.7.0/releases/download/v10.8.2/Noor-Islam-Android.apk"
     };
+
+    const ICON_CANDIDATES = [
+      "icon-192.png?v=10.8.2",
+      "./icon-192.png?v=10.8.2",
+      "public/icon-192.png?v=10.8.2",
+      "www/icon-192.png?v=10.8.2",
+      "assets/icon-192.png?v=10.8.2",
+      "icons/icon-192.png?v=10.8.2"
+    ];
+
+    function applyIconSource(src) {
+      document.querySelectorAll(".app-icon-target").forEach((img) => {
+        img.src = src;
+      });
+      ["dynamicFavicon", "dynamicShortcutIcon", "dynamicAppleIcon"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = src;
+      });
+    }
+
+    function resolveAppIcon() {
+      let idx = 0;
+      const probe = new Image();
+
+      probe.onload = () => {
+        applyIconSource(ICON_CANDIDATES[idx]);
+      };
+
+      probe.onerror = () => {
+        idx += 1;
+        if (idx < ICON_CANDIDATES.length) {
+          probe.src = ICON_CANDIDATES[idx];
+        }
+      };
+
+      probe.src = ICON_CANDIDATES[0];
+    }
+
+    resolveAppIcon();
 
     const PLATFORM_GUIDES = {
       android: {
